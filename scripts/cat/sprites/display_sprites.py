@@ -853,7 +853,7 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
                     (sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
                 pattern_sprite.blit(
                     sprites.sprites[pat + cat_sprite], (0, 0))
-                if (phenotype.bengtype == "mild bengal") and pat in ["braided", "broken braided"]:
+                if (phenotype.bengtype == "mild bengal") and pat in ["braided", "broken braided", "atypical braided", "atypical broken braided"]:
                     stripebase2 = pygame.Surface(
                         (sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
                     stripebase2.blit(
@@ -940,12 +940,12 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
             if phenotype.soktype == "full sokoke":
                 stripebase = create_stripes(stripecolour, whichbase, coloursurface, preset_pattern=pattern[1:] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[2:])
                 middle = create_stripes(stripecolour, whichbase, coloursurface, special="no_shading", preset_pattern=pattern[:1] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[:2])
-                middle.set_alpha(150)
+                middle.set_alpha(100)
                 stripebase.blit(middle, (0, 0))
-            elif phenotype.soktype == "mild fading":
+            elif phenotype.soktype == "mild fading" or phenotype.ghosting[0] == "Gh":
                 stripebase = create_stripes(stripecolour, whichbase, coloursurface, preset_pattern=pattern[1:] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[2:])
                 middle = create_stripes(stripecolour, whichbase, coloursurface, special="no_shading", preset_pattern=pattern[:1] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[:2])
-                middle.set_alpha(204)
+                middle.set_alpha(150)
                 stripebase.blit(middle, (0, 0))
         elif preset_pattern and (len(preset_pattern) > 1 or special == "no_shading"):
             return stripebase
@@ -1074,7 +1074,7 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
             grizzle = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             grizzle.blit(sprites.sprites['satin0'], (0, 0))
             grizzle.blit(sprites.sprites['grizzle' + cat_sprite], (0, 0))
-            grizzle.set_alpha(175)
+            grizzle.set_alpha(100 if phenotype.ext[1] == 'Eg' else 150)
             whichmain.blit(grizzle, (0, 0))
         if phenotype.ghosting[0] == 'Gh' and not (phenotype.silver[0] == 'I' and cat.pelt.length == 'long'):
             if(sprite_age < 4):

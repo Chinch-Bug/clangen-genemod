@@ -847,7 +847,7 @@ class Clan:
                     rank=choice([CatRank.WARRIOR, CatRank.WARRIOR, CatRank.ELDER]),
                     group_ID=CatGroup.STARCLAN_ID,
                 ),
-                boosted_genes=self.boosted_genes
+                boosted_genes=game.clan.boosted_genes
             )
             game.clan.instructor.status.group_history.insert(0, {"rank": game.clan.instructor.status.rank, "group": CatGroup.PLAYER_CLAN_ID, "moons_as": self.instructor.moons})
             # update_sprite(game.clan.instructor)
