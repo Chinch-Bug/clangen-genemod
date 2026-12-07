@@ -397,8 +397,23 @@
                     ]
                 },
                 "past_status": [ "-apprentice", "-mediator apprentice", "-queen apprentice" ]
-            }
+            },
+            "r_c0": { }
         },
+        "relationship_constraint": [
+            {
+                "cats_from": [
+                    "m_c"
+                ],
+                "cats_to": [
+                    "r_c0"
+                ],
+                "mutual": false,
+                "constraints": [
+                    "app/mentor"
+                ]
+            }
+        ],
         "strings": [
             "m_c was never interested in fighting and decides instead to devote {PRONOUN/m_c/poss} life to healing and helping all kinds of cats in any way {PRONOUN/m_c/subject} can. r_c0 is almost awed when {PRONOUN/r_c0/subject} {VERB/r_c0/see/sees} the determination and love m_c feels for all the cats that {PRONOUN/m_c/subject} {VERB/m_c/meet/meets} and is extremely proud to become {PRONOUN/m_c/poss} mentor."
         ]

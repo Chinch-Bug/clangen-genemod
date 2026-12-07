@@ -49,7 +49,7 @@ def handle_having_kits(cat: Cat, clan):
             handle_two_moon_pregnant(cat, clan)
             return
 
-    if cat.status.is_outsider or get_clan_setting("no_litters") or (game.clan.clancount == "singleclan" and cat.status.is_other_clancat) or not cat.can_work():
+    if cat.status.is_outsider or get_clan_setting("no_litters") or game.clan.current_season not in get_config("pregnancy.kit_seasons") or (game.clan.clancount == "singleclan" and cat.status.is_other_clancat) or not cat.can_work():
         return
 
     # Handle birth cooldown outside the check_if_can_have_kits function, so it only happens once

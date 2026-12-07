@@ -395,6 +395,9 @@ dev_tools = false
   # decides which roles can have kits
   can_have_kits = ["leader", "deputy", "healer", "warrior", "mediator", "queen", "elder", "kittypet", "rogue", "loner"]
 
+  # what seasons can cats roll to have kits in
+  kit_seasons = ["Newleaf", "Greenleaf", "Leaf-fall", "Leaf-bare"]
+
   # cooldown for cats getting pregnant that applies after giving birth
   birth_cooldown = 6
 
@@ -515,28 +518,28 @@ dev_tools = false
   [pregnancy.five_kit_modded]
     "young adult" = 128
     adult = 32
-    "senior adult" = 64
+    "senior adult" = 32
     senior = 2
   # 6-8 random litter size
   [pregnancy.six_kit_modded]
     "young adult" = 64
     adult = 16
-    "senior adult" = 32
-    senior = 1
+    "senior adult" = 16
+    senior = 0
   # 9-12 random litter size
   [pregnancy.nine_kit_modded]
     "young adult" = 16
     adult = 4
-    "senior adult" = 6
+    "senior adult" = 1
     senior = 0
   # 13-19 random litter size
   [pregnancy.max_kit_modded]
     "young adult" = 1
     adult = 1
-    "senior adult" = 1
+    "senior adult" = 0
     senior = 0
   # stillborn chances depend on litter size
-  # small = 0-2, three = 3, mid = 4-5, big = 6-8, large = 9+
+  # small = 1-2, three = 3, mid = 4-5, big = 6-8, large = 9+
   [pregnancy.stillborn_chances]
     small = 0.01
     three = 0.025
@@ -1087,6 +1090,7 @@ dev_tools = false
   somatic_mutation = 200
   breakthrough = 50
   dense_blotched = 50
+  swirled = 0.25 # whether atypical mackerel patterns can show
   cryptic_tortie = 100
   sectoral_heterochromia = 200
   random_heterochromia = 250
@@ -1124,6 +1128,7 @@ dev_tools = false
   silver = 20
   solid = 2
   charcoal = 150
+  atypical_mackerel = 120
   blotched = 3
   ticked = 10
 
