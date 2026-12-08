@@ -6,6 +6,7 @@ import pygame
 import pygame_gui
 from pygame_gui.core import ObjectID
 
+from scripts.clan_package.get_clan_cats import get_alive_clan_queens
 from scripts.cat.cats import Cat
 from scripts.events_module.patrol.patrol import Patrol, get_patrol_temperament
 from scripts.game_structure import game
@@ -1125,6 +1126,8 @@ class PatrolScreen(Screens):
 
         self.able_cats = []
 
+        queens_dict = get_alive_clan_queens(Cat.all_cats_list, self.current_clan.group_ID)[0]
+
         # ASSIGN TO ABLE CATS
         for the_cat in Cat.all_cats_list:
             if (
@@ -1133,6 +1136,7 @@ class PatrolScreen(Screens):
                 and the_cat.status.group_ID == self.current_clan.group_ID
                 and the_cat not in self.current_patrol
                 and the_cat.can_work()
+                and (get_clan_setting("allow_queen_patrols") or the_cat.ID not in queens_dict)
             ):
                 if (
                     the_cat.status.rank == CatRank.NEWBORN
