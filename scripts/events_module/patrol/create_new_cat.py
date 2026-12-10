@@ -613,7 +613,7 @@ def _assign_past_status_and_standing(
                 option_dict["group"], involved_cats, other_clan, clan)
 
             created_cat.status.add_to_group(
-                new_group_ID=group,
+                new_group_ID=group, age=created_cat.age,
                 become_rank=CatRank(choice(option_dict["status"]))
                 if option_dict.get("status")
                 else None,

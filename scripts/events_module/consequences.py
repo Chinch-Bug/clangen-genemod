@@ -874,7 +874,7 @@ def find_clan_cats(Cat, Relationship, event, in_event_cats: dict, i: int, attrib
                 cat.leave_clan(CatSocial.LONER)
             else:
                 cat.status.add_to_group(
-                    clan.group_ID, standing_with_past_group=CatStanding.LEFT)
+                    clan.group_ID, age=cat.age, standing_with_past_group=CatStanding.LEFT)
             for app in cat.apprentice.copy():
                 app_ob = Cat.fetch_cat(app)
                 if app_ob:
@@ -884,7 +884,7 @@ def find_clan_cats(Cat, Relationship, event, in_event_cats: dict, i: int, attrib
     elif "change_clan_rev" in attribute_list:
         other = give_mates[0].status.fetch_clan_object()
         give_mates[0].status.add_to_group(
-            other_clan.group_ID, standing_with_past_group=CatStanding.LEFT)
+            other_clan.group_ID, age=give_mates[0].age, standing_with_past_group=CatStanding.LEFT)
         if give_mates[0].status.rank == CatRank.LEADER:
             other.leader = None
             other.leader_lives = 0

@@ -802,40 +802,20 @@ def create_coloursurface(phenotype, basecolour, sprite_age, is_tabby=False):
 def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=False):
     phenotype.SpriteInfo(sprite_age)
 
-    def create_stripes(stripecolour, whichbase, coloursurface=None, preset_pattern=None, special=None):
+    def create_stripes(stripecolour, whichbase, coloursurface=None, special=None):
         stripebase = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-        shading = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
         
         if whichbase == "solid" and phenotype.ghosting[0] == 'Gh' and not (phenotype.silver[0] == 'I' and cat.pelt.length == 'long'):
             return stripebase
 
-        not_red = ('red' not in stripecolour and 'cream' not in stripecolour and 'honey' not in stripecolour and 'ivory' not in stripecolour and 'apricot' not in stripecolour)
-        is_dark_sunshine = (phenotype.wbtype not in [
-            "shaded", "chinchilla"] and phenotype.corin[0] == "sh" and not_red and phenotype.agouti[1] == "a"
-            and not (('ec' in phenotype.ext or (phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6))) and 'Eg' not in phenotype.ext))
-        
-        is_amber = not_red and phenotype.ext[0] == 'ea' and ((sprite_age > 11 and phenotype.agouti[0] != 'a') or (sprite_age > 35))
+        is_red = ('red' in stripecolour or 'cream' in stripecolour or 'honey' in stripecolour or 'ivory' in stripecolour or 'apricot' in stripecolour)
+        is_amber = not is_red and phenotype.ext[0] == 'ea' and ((sprite_age > 11 and phenotype.agouti[0] != 'a') or (sprite_age > 35))
         is_older_amber = is_amber and ((sprite_age > 35 and phenotype.agouti[0] != 'a') or (sprite_age > 59))
-        is_baby_amber = not_red and not is_amber and phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6)
         
         is_chinchilla = whichbase.rsplit("_", 1)[-1].isdigit() and int(whichbase.rsplit("_", 1)[-1]) > 14
-        is_shaded = whichbase.rsplit("_", 1)[-1].isdigit() and not is_chinchilla and int(whichbase.rsplit("_", 1)[-1]) > 11
-
+        
         pattern = []
-        if preset_pattern:
-            for pat in preset_pattern:
-                pattern_sprite = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-                pattern_sprite.blit(
-                    sprites.sprites[pat + cat_sprite], (0, 0))
-                if pat != "agouti" and is_chinchilla or is_amber:
-                    if phenotype.wbtype == "chinchilla":
-                        pattern_sprite.set_alpha(15)
-                    elif is_older_amber:
-                        pattern_sprite.set_alpha(60)
-                    else:
-                        pattern_sprite.set_alpha(125)
-                stripebase.blit(pattern_sprite, (0, 0))
-        elif 'ghost' in phenotype.tabby:
+        if 'ghost' in phenotype.tabby:
             ghoststripes = pygame.Surface(
                 (sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             ghoststripes.blit(
@@ -864,11 +844,11 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
                     if phenotype.wbtype == "chinchilla":
                         pattern_sprite.set_alpha(15)
                     elif is_older_amber:
-                        pattern_sprite.set_alpha(60)
+                        pattern_sprite.set_alpha(75)
                     else:
-                        pattern_sprite.set_alpha(125)
+                        pattern_sprite.set_alpha(150)
                 stripebase.blit(pattern_sprite, (0, 0))
-        if (preset_pattern and preset_pattern[0] in ["marbled", "blotched"] or pattern and pattern[0] in ["marbled", "blotched"]) and phenotype.sheeted:
+        if (pattern and pattern[0] in ["marbled", "blotched"]) and phenotype.sheeted:
             pattern_sprite = pygame.Surface(
                 (sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             pattern_sprite.blit(
@@ -877,37 +857,97 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
                 if phenotype.wbtype == "chinchilla":
                     pattern_sprite.set_alpha(15)
                 elif is_older_amber:
-                    pattern_sprite.set_alpha(60)
+                    pattern_sprite.set_alpha(75)
                 else:
-                    pattern_sprite.set_alpha(125)
+                    pattern_sprite.set_alpha(150)
             stripebase.blit(pattern_sprite, (0, 0))
 
+        if not is_red and special != "no_shading" and not is_amber:
+            stripebase.blit(sprites.sprites["tabbypads" + cat_sprite], (0, 0))
+
+        if whichbase == "solid":
+            stripebase = apply_stripe_colour(stripebase, stripecolour, coloursurface, is_red)
+
+        return stripebase
+
+    def apply_stripe_colour(stripebase, stripecolour, coloursurface, is_red):
+        if coloursurface:
+            stripebase.blit(coloursurface, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            stripebase.blit(coloursurface, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
+        elif 'basecolours' in stripecolour:
+            stripebase.blit(sprites.sprites[stripecolour], (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            stripebase.blit(sprites.sprites[stripecolour], (0, 0), special_flags=pygame.BLEND_RGB_MAX)
+        else:
+            surf = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+            surf.blit(calculate_base_colour(stripecolour, phenotype.colour_warmth), (0, 0))
+            if phenotype.caramel == 'caramel' and not is_red:
+                surf.blit(sprites.sprites['caramel0'], (0, 0))
+
+            stripebase.blit(surf, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            stripebase.blit(surf, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
+
+        return stripebase
+
+    def create_charcoal_base(pattern=None, is_red=None, is_amber=None):
         charc = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-        charc_shading = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-        if (phenotype.agouti[0] == "Apb" and not_red and not is_amber):
-            if special != "no_shading":
-                charc_shading.blit(
-                    sprites.sprites['lightbasecolours0'], (0, 0))
-                modifiers = {
-                    "chinchilla": 2,
-                    "shaded": 4,
-                    "high": 8,
-                    "medium": 8,
-                    "low": 8
-                }
-                unders = sprites.sprites["Tabby_unders" + cat_sprite].copy()
-                unders.fill((255, 255, 255, 180), special_flags=pygame.BLEND_RGBA_MULT)
-                charc_shading.blit(unders, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
-                opacity = int(25 * modifiers.get(phenotype.banding, 5))
-                charc_shading.set_alpha(opacity)
-                charc.blit(charc_shading, (0, 0))
+        if (phenotype.agouti[0] == "Apb" and not is_red and not is_amber):
             charc.blit(sprites.sprites['charcoal' + cat_sprite], (0, 0))
-            if not preset_pattern and pattern[0] not in ["normal barring", "ticked", "reduced barring", "reduced ticked"]:
-                charc.blit(sprites.sprites[pattern[0] + cat_sprite], (0, 0))
+            if pattern and pattern not in ["normal barring", "ticked", "reduced barring", "reduced ticked"]:
+                charc.blit(sprites.sprites[pattern + cat_sprite], (0, 0))
 
             if (phenotype.agouti == ["Apb", "Apb"]):
                 charc.set_alpha(191)
-        stripebase.blit(charc, (0, 0))
+
+        return charc
+
+    def create_shading(whichbase, is_red, is_amber):
+        is_chinchilla = whichbase.rsplit("_", 1)[-1].isdigit() and int(whichbase.rsplit("_", 1)[-1]) > 14
+        is_shaded = whichbase.rsplit("_", 1)[-1].isdigit() and not is_chinchilla and int(whichbase.rsplit("_", 1)[-1]) > 11
+        
+        is_dark_sunshine = (phenotype.wbtype not in ["shaded", "chinchilla"] and phenotype.corin[0] == "sh" and not is_red and phenotype.agouti[1] == "a"
+            and not (('ec' in phenotype.ext or (phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6))) and 'Eg' not in phenotype.ext))
+        
+        is_baby_amber = not is_red and not is_amber and phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6)
+        
+        shading = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+        if is_chinchilla or is_amber:
+            shading.blit(sprites.sprites['chinchillashading' + cat_sprite], (0, 0))
+        elif is_shaded and not is_dark_sunshine or is_baby_amber:
+            shading.blit(sprites.sprites['shadedshading' + cat_sprite], (0, 0))
+        else:
+            shading.blit(sprites.sprites[phenotype.wbtype + 'shading' + cat_sprite], (0, 0))
+        if "silver" in whichbase:
+            shading.set_alpha(200)
+        
+        charc_shading = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+        if (phenotype.agouti[0] == "Apb" and not is_red and not is_amber):
+            charc_shading.fill((255, 255, 255, 255))
+            modifiers = {
+                "chinchilla": 2,
+                "shaded": 4,
+                "high": 7,
+                "medium": 7,
+                "low": 7
+            }
+            unders = sprites.sprites["Tabby_unders" + cat_sprite].copy()
+            unders.fill((255, 255, 255, 180), special_flags=pygame.BLEND_RGBA_MULT)
+            charc_shading.blit(unders, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+            opacity = int(25 * modifiers.get(phenotype.banding, 5))
+            if (phenotype.agouti == ["Apb", "Apb"]):
+                opacity *= 0.75
+            charc_shading.set_alpha(opacity)
+            shading.blit(charc_shading, (0, 0))
+
+        return shading
+
+    def apply_gold(stripebase, whichbase, is_red, is_amber):
+        is_dark_sunshine = (phenotype.wbtype not in ["shaded", "chinchilla"] and phenotype.corin[0] == "sh" and not is_red and phenotype.agouti[1] == "a"
+            and not (('ec' in phenotype.ext or (phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6))) and 'Eg' not in phenotype.ext))
+        
+        is_baby_amber = not is_red and not is_amber and phenotype.ext[0] == 'ea' and ((sprite_age > 3 and phenotype.agouti[0] != "a") or sprite_age > 6)
+        
+        is_chinchilla = whichbase.rsplit("_", 1)[-1].isdigit() and int(whichbase.rsplit("_", 1)[-1]) > 14
+        is_shaded = whichbase.rsplit("_", 1)[-1].isdigit() and not is_chinchilla and int(whichbase.rsplit("_", 1)[-1]) > 11
 
         if (is_chinchilla or is_shaded or is_amber or is_baby_amber):
             golden_gradient = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
@@ -931,65 +971,79 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
                     golden_gradient.blit(golden_gradient2, (0, 0))
 
             stripebase.blit(golden_gradient, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
-            stripebase.fill((255, 255, 255), special_flags=pygame.BLEND_RGB_MAX)
+            golden_gradient = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+            golden_gradient.fill((255, 255, 255))
+            stripebase.blit(golden_gradient, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
 
-        if not_red and special != "no_shading" and not is_amber:
+        if not is_red and not is_amber:
             stripebase.blit(sprites.sprites["tabbypads" + cat_sprite], (0, 0))
-
-        if not preset_pattern and len(pattern) > 2:
-            if phenotype.soktype == "full sokoke":
-                stripebase = create_stripes(stripecolour, whichbase, coloursurface, preset_pattern=pattern[1:] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[2:])
-                middle = create_stripes(stripecolour, whichbase, coloursurface, special="no_shading", preset_pattern=pattern[:1] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[:2])
-                middle.set_alpha(100)
-                stripebase.blit(middle, (0, 0))
-            elif phenotype.soktype == "mild fading" or phenotype.ghosting[0] == "Gh":
-                stripebase = create_stripes(stripecolour, whichbase, coloursurface, preset_pattern=pattern[1:] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[2:])
-                middle = create_stripes(stripecolour, whichbase, coloursurface, special="no_shading", preset_pattern=pattern[:1] if pattern[0] != pattern[1] and pattern[0] != "agouti" else pattern[:2])
-                middle.set_alpha(150)
-                stripebase.blit(middle, (0, 0))
-        elif preset_pattern and (len(preset_pattern) > 1 or special == "no_shading"):
-            return stripebase
-
-        if not special and 'solid' not in whichbase:
-            if is_chinchilla or is_amber:
-                shading.blit(
-                    sprites.sprites['chinchillashading' + cat_sprite], (0, 0))
-            elif is_shaded and not is_dark_sunshine or is_baby_amber:
-                shading.blit(
-                    sprites.sprites['shadedshading' + cat_sprite], (0, 0))
-            else:
-                shading.blit(
-                    sprites.sprites[phenotype.wbtype + 'shading' + cat_sprite], (0, 0))
-            if "silver" in whichbase:
-                shading.set_alpha(200)
-
-            stripebase.blit(shading, (0, 0))
-
-        if coloursurface:
-            stripebase.blit(coloursurface, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-            stripebase.blit(coloursurface, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
-        elif 'basecolours' in stripecolour:
-            stripebase.blit(sprites.sprites[stripecolour], (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-            stripebase.blit(sprites.sprites[stripecolour], (0, 0), special_flags=pygame.BLEND_RGB_MAX)
-        else:
-            surf = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-            surf.blit(calculate_base_colour(stripecolour, phenotype.colour_warmth), (0, 0))
-            if phenotype.caramel == 'caramel' and not_red:
-                surf.blit(sprites.sprites['caramel0'], (0, 0))
-
-            stripebase.blit(surf, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-            stripebase.blit(surf, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
-
+        
         return stripebase
+
+    def add_stripes(main_layer, stripe_colour, whichbase, coloursurface=None, amber_layer=False):
+        stripebase = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+        is_red = ('red' in stripe_colour or 'cream' in stripe_colour or 'honey' in stripe_colour or 'ivory' in stripe_colour or 'apricot' in stripe_colour)
+        is_amber = not is_red and phenotype.ext[0] == 'ea' and ((sprite_age > 11 and phenotype.agouti[0] != 'a') or (sprite_age > 35))
+        base_c = stripe_colour
+
+        if not coloursurface and is_red:
+            coloursurface = calculate_red_stripes(phenotype, stripe_colour, phenotype.rufousing)
+        
+        if is_amber and not amber_layer:
+            base_c = stripe_colour
+            if phenotype.pointgene[0] != "C" and phenotype.pointgene[0] in ["cm", "cb"] and (phenotype.pointgene[1] != "cs" or sprite_age > 0):
+                stripe_colour = phenotype.FindRed(phenotype, sprite_age)[0]
+                stripebase = create_stripes(stripe_colour, whichbase, coloursurface=create_coloursurface(phenotype, stripe_colour, sprite_age, True))
+            elif "lightbasecolours" not in stripe_colour:
+                stripe_colour = phenotype.FindRed(phenotype, sprite_age)[0]
+                stripebase = create_stripes(stripe_colour, whichbase)
+            is_red = True
+        else:
+            stripebase.blit(create_stripes(stripe_colour, whichbase, coloursurface=coloursurface), (0, 0))
+
+        charc = create_charcoal_base(phenotype.GetTabbySprite(special='ghost' if "ghost" in phenotype.tabby else None)[0], is_red, is_amber)
+        charc = apply_stripe_colour(charc, stripe_colour, coloursurface, is_red)
+        stripebase.blit(charc, (0, 0))
+        
+        if phenotype.soktype != "normal markings" or phenotype.ghosting[0] == "Gh":
+            golden_gradient = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
+            golden_gradient2 = sprites.sprites["sokoke gradient" + cat_sprite].copy()
+            
+            golden_gradient.blit(golden_gradient2, (0, 0))
+            golden_gradient.blit(golden_gradient2, (0, 0))
+
+            if phenotype.soktype == "full faded":
+                golden_gradient2.set_alpha(100)
+            elif phenotype.soktype == "mild fading" or phenotype.ghosting[0] == "Gh":
+                golden_gradient.blit(golden_gradient2, (0, 0))
+
+            golden_gradient.blit(golden_gradient2, (0, 0))
+            golden_gradient.blit(create_charcoal_base(is_red=is_red, is_amber=is_amber), (0, 0))
+
+            stripebase.blit(golden_gradient, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+            stripebase.fill((255, 255, 255), special_flags=pygame.BLEND_RGB_MAX)
+        
+        stripebase = apply_gold(stripebase, whichbase, is_red, is_amber)
+        if not amber_layer:
+            stripebase.blit(create_shading(whichbase, is_red, is_amber), (0, 0))
+
+        stripebase = apply_stripe_colour(stripebase, stripe_colour, coloursurface, is_red)
+        
+        main_layer.blit(stripebase, (0, 0))
+
+        if is_amber and not amber_layer:
+            add_stripes(main_layer, base_c, whichbase, coloursurface=coloursurface, amber_layer=True)
+
+        return main_layer
 
     def tabby_base(whichcolour, whichbase, cat_unders, special=None):
         is_red = ('red' in whichcolour or 'cream' in whichcolour or 'honey' in whichcolour or 'ivory' in whichcolour or 'apricot' in whichcolour)
         whichmain = get_tabby_base(phenotype, whichbase, stripecolourdict.get(whichcolour[:-1], whichcolour[:-1])+whichcolour[-1], 'apricot' in whichcolour)
         if is_red:
             whichmain = apply_mineral_red(phenotype, whichmain)
-        if special !='copper' and sprite_age > 12 and (phenotype.silver[0] == 'I' and phenotype.corin[0] == 'fg' and (get_current_season(season_override) in ['Leaf-fall', 'Leaf-bare'] or 'sterile' in cat.permanent_conditions)):
+        if special != 'copper' and sprite_age > 12 and (phenotype.silver[0] == 'I' and phenotype.corin[0] == 'fg' and (get_current_season(season_override) in ['Leaf-fall', 'Leaf-bare'] or 'sterile' in cat.permanent_conditions)):
             sunshine = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-            
+
             colours = phenotype.FindRed(phenotype, sprite_age, special='low')
             sunshine = make_colour_patch(sunshine, colours[0], colours[1], [colours[2], colours[3]], special='copper')
 
@@ -1004,32 +1058,31 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
         unders.blit(sprites.sprites[cat_unders[0]], (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
         unders.set_alpha(int(cat_unders[1] * 2.55))
         whichmain.blit(unders, (0, 0))
-            
-        
-        if phenotype.caramel == 'caramel' and not is_red:    
+
+        if phenotype.caramel == 'caramel' and not is_red:
             whichmain.blit(sprites.sprites['caramel0'], (0, 0))
 
         if phenotype.pangere:
             modifiers = {
-                "chinchilla" : 10,
-                "shaded" : 9,
-                "high" : 8,
-                "medium" : 7,
-                "low" : 6
+                "chinchilla": 10,
+                "shaded": 9,
+                "high": 8,
+                "medium": 7,
+                "low": 6
             }
             opacity = int(25 * (modifiers.get(phenotype.banding, 5)))
             pangere = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             pangere.blit(sprites.sprites[phenotype.pangere + cat_sprite], (0, 0))
             pangere.set_alpha(opacity)
             whichmain.blit(pangere, (0, 0))
-        
+
         if phenotype.rednose and not phenotype.tabtype:
             modifiers = {
-                "chinchilla" : 1,
-                "shaded" : 3,
-                "high" : 7,
-                "medium" : 7,
-                "low" : 7
+                "chinchilla": 1,
+                "shaded": 3,
+                "high": 7,
+                "medium": 7,
+                "low": 7
             }
             opacity = int(12 * (modifiers.get(phenotype.banding, 5)))
             rednose = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
@@ -1040,27 +1093,8 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
             rednose.blit(nose_colour, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
             rednose.set_alpha(opacity)
             whichmain.blit(rednose, (0, 0))
-        
+
         return whichmain
-
-    def add_stripes(main_layer, stripe_colour, whichbase, coloursurface=None):
-        stripebase = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
-        is_red = ('red' in stripe_colour or 'cream' in stripe_colour or 'honey' in stripe_colour or 'ivory' in stripe_colour or 'apricot' in stripe_colour)
-        if not coloursurface and is_red:
-            coloursurface = calculate_red_stripes(phenotype, stripe_colour, phenotype.rufousing)
-        if not is_red and (phenotype.ext[0] == 'ea' and ((sprite_age > 11 and phenotype.agouti[0] != "a") or (sprite_age > 35 and phenotype.agouti[0] == "a"))):
-            if phenotype.pointgene[0] != "C" and phenotype.pointgene[0] in ["cm", "cb"] and (phenotype.pointgene[1] != "cs" or sprite_age > 0):
-                base_c = phenotype.FindRed(phenotype, sprite_age)[0]
-                stripebase = create_stripes(base_c, whichbase, coloursurface=create_coloursurface(phenotype, base_c, sprite_age, True))
-            elif "lightbasecolours" not in stripe_colour:
-                stripebase = create_stripes(phenotype.FindRed(phenotype, sprite_age)[0], whichbase)
-            stripebase.blit(create_stripes(stripe_colour, whichbase, coloursurface=coloursurface), (0, 0))
-        else:
-            stripebase.blit(create_stripes(stripe_colour, whichbase, coloursurface=coloursurface), (0, 0))
-
-        main_layer.blit(stripebase, (0, 0))
-
-        return main_layer
 
     def apply_smoke_effects(whichmain):
         white = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)

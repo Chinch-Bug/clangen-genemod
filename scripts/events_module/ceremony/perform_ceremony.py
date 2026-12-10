@@ -263,7 +263,7 @@ def check_and_promote_deputy(clan):
         ):
             possible_deputies = [c for c in possible_deputies if c.ID in get_leaders_kits(clan)]
 
-    if get_clan_setting("rel_deputy") and clan.leader:
+    if get_clan_setting("rel_deputy") and clan.leader and clan.leader.status.group_ID == clan.group_ID:
         possible_deputies = _rel_deputy_filter(possible_deputies, clan.leader)
 
     if possible_deputies:
@@ -281,7 +281,7 @@ def check_and_promote_deputy(clan):
 
         if (
             get_config("roles.only_leader_kits_deputy")
-            and clan.leader is not None
+            and clan.leader and clan.leader.status.group_ID == clan.group_ID
         ):
             # If none of the leader's kits meet all the requirements for deputy, choose one randomly, with special text.
             all_warriors = [c for c in all_warriors if c.ID in get_leaders_kits(clan)]

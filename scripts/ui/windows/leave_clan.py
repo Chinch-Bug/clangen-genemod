@@ -149,7 +149,7 @@ class LeaveClanWindow(GameWindow):
             self.the_cat.rank_change(CatRank.WARRIOR, resort=True)
 
         self.the_cat.status.add_to_group(
-            new_group_ID=self.chosen_clan,
+            new_group_ID=self.chosen_clan, age=self.the_cat.age,
             standing_with_past_group=CatStanding.LEFT,
         )
 
