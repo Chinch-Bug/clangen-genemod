@@ -403,7 +403,7 @@ class MedDenScreen(Screens):
             current_page=self.current_page,
             next_button=self.elements["next_cat_page_arrow"],
             prev_button=self.elements["prior_cat_page_arrow"],
-            text_theme="#text_box_30_horizcenter",
+            text_theme="#text_box_26_horizcenter",
             starting_height=1,
             container=self.elements["cat_list_container"],
         )
