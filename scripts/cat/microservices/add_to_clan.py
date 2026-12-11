@@ -41,7 +41,7 @@ def add_dependents_to_clan(cat: "Cat", clan, add_kits=True) -> List[str]:
             if add_kits:
                 child.history.add_beginning()
                 child.status.add_to_group(
-                    new_group_ID=CatGroup.PLAYER_CLAN_ID, age=child.age
+                    new_group_ID=clan, age=child.age
                 )
             
             if game.clan:

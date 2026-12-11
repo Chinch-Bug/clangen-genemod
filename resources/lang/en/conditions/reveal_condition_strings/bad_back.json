@@ -2,7 +2,23 @@
     {
         "event_id": "reveal_condition_bad_back0",
         "strings": [
-            "m_c's back looks unusually curved. r_c warns this will likely cause trouble.",
+            "m_c's back looks unusually curved. r_c0 warns this will likely cause trouble."
+        ],
+        "involved_cats": {
+            "m_c": { },
+            "r_c0": {
+                "status": [
+                    "medicine cat"
+                ],
+                "group": [
+                    "match:m_c"
+                ]
+            }
+        }
+    },
+    {
+        "event_id": "reveal_condition_bad_back1",
+        "strings": [
             "m_c's back looks unusually curved."
         ],
         "involved_cats": {

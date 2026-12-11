@@ -138,7 +138,7 @@ def execute_outcome(
                     Cat,
                     block["log"][group],
                     involved_cat_dict=event_involved_cats,
-                    clan=game.clan,
+                    clan=clan,
                     other_clan=other_clan[0] if isinstance(other_clan, list) else other_clan,
                     chosen_poi=chosen_poi,
                 )
