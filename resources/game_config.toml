@@ -1128,7 +1128,7 @@ dev_tools = false
   silver = 20
   solid = 2
   charcoal = 150
-  atypical_mackerel = 120
+  atypical_mackerel = 0
   blotched = 3
   ticked = 10
 
@@ -1188,11 +1188,11 @@ dev_tools = false
   spotted = ["2", "1", "0"]
   tickmod = ["2", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0"]
   bengal = ["2", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0"]
-  sokoke = ["2", "2", "1", "1", "1", "1", "0", "0", "0"]
+  sokoke = [0, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 8]
   spotted_kittypet = ["2", "1", "0"]
   tickmod_kittypet = ["2", "1", "1", "1", "0", "0", "0", "0", "0"]
   bengal_kittypet = ["2", "1", "1", "1", "0", "0", "0", "0", "0"]
-  sokoke_kittypet = ["2", "2", "1", "1", "1", "1", "0", "0", "0"]
+  sokoke_kittypet = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8]
 
 [april_fools_genes]
   green = 25

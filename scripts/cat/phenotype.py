@@ -359,10 +359,15 @@ class Phenotype(Genotype):
                     self.tabby = 'broken '
                 self.tabby += 'mackerel'
             
-            if(self.tabby != "" and (self.bengsum > 3 or self.soksum > 5)):
+            if (self.ticked[0] != 'ta' or self.wideband > 14) and self.mack == ["mcs", "mc"] and self.swirled:
+                self.tabby = "swirled " + self.tabby
+            
+            if(self.tabby != "" and (self.bengsum > 3 or self.sokoke > 5)):
                 if(self.bengsum > 3):
                     if(self.tabby == "spotted"):
                         self.tabby = "rosetted"
+                    if(self.tabby == "swirled spotted"):
+                        self.tabby = "sparbled"
                     elif(self.tabby == "broken mackerel"):
                         self.tabby = "broken braided"
                     elif(self.tabby == "mackerel"):
@@ -604,6 +609,28 @@ class Phenotype(Genotype):
                 all_patterns = ["marbled", "marbled", 'blotched barring']
             else:
                 all_patterns = ['marbled', 'blotched barring']
+        elif self.mack == ["mcs", "mc"] and self.swirled:
+            if (self.bengtype == "normal markings"):
+                if (self.spotsum < 3):
+                    all_patterns = ['mackerel', 'normal barring']
+                elif (self.spotsum < 6):
+                    all_patterns = ['broken mackerel', 'normal barring']
+                else:
+                    all_patterns = ['spotted', 'normal barring']
+            elif (self.bengtype == "mild bengal"):
+                if (self.spotsum < 3):
+                    all_patterns = ['braided', 'normal barring']
+                elif (self.spotsum < 6):
+                    all_patterns = ['broken braided', 'normal barring']
+                else:
+                    all_patterns = ['partial rosetted', 'normal barring']
+            else:
+                if (self.spotsum < 3):
+                    all_patterns = ['braided', 'normal barring']
+                elif (self.spotsum < 6):
+                    all_patterns = ['broken braided', 'normal barring']
+                else:
+                    all_patterns = ['rosetted', 'normal barring']
         else:
             if (self.bengtype == "normal markings"):
                 if (self.spotsum < 3):
@@ -775,7 +802,7 @@ class Phenotype(Genotype):
             self.secondarycolour = "white"
             self.basecolour = self.secondarycolour
         elif x_colour == "O" or (self.ext[0] == 'er' and moons > 23) or (self.ext[0] == 'ec' and moons > 0 and (self.agouti[0] != 'a' or moons > 5)):
-            main = self.FindRed(self, moons, special=self.ext[0])
+            main = self.FindRed(self, moons)
             self.basecolour = main[0]
             self.secondarycolour = main[1]
             self.tabbyunders = [main[2], main[3]]
@@ -836,108 +863,105 @@ class Phenotype(Genotype):
         else:
             return 60
 
-    def FindBlack(self, genes, moons, special=None):
+    def FindBlack(self, genes, moons):
         unders_colour = ""
         unders_opacity = 0
         self.caramel = "caramel" if genes.dilute[0] == "d" and genes.dilutemd[0] == 'Dm' else ""
-        if special=='er':
-            return self.FindRed(genes, moons, special)
+        if genes.eumelanin[0] == "bl":
+            if genes.dilute[0] == "d":
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "beige"
+                else:
+                    colour = "fawn"
+            else:
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "buff"
+                else:
+                    colour = "cinnamon"
+        elif genes.eumelanin[0] == "b":
+            if genes.dilute[0] == "d":
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "lavender"
+                else:
+                    colour = "lilac"
+            else:
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "champagne"
+                else:
+                    colour = "chocolate"
         else:
-            if genes.eumelanin[0] == "bl":
-                if genes.dilute[0] == "d":
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "beige"
-                    else:
-                        colour = "fawn"
+            if (genes.dilute[0] == "d"):
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "platinum"
                 else:
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "buff"
-                    else:
-                        colour = "cinnamon"
-            elif genes.eumelanin[0] == "b":
-                if genes.dilute[0] == "d":
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "lavender"
-                    else:
-                        colour = "lilac"
-                else:
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "champagne"
-                    else:
-                        colour = "chocolate"
+                    colour = "blue"
             else:
-                if (genes.dilute[0] == "d"):
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "platinum"
-                    else:
-                        colour = "blue"
+                if(genes.pinkdilute[0] == "dp"):
+                    colour = "dove"
                 else:
-                    if(genes.pinkdilute[0] == "dp"):
-                        colour = "dove"
-                    else:
-                        colour = "black"
+                    colour = "black"
 
-            if is_today(SpecialDate.APRIL_FOOLS) and "Pb" in self.april_fools.get("peacock_blue", []) and genes.dilute[0] == "d":
-                self.peacock = True
+        if is_today(SpecialDate.APRIL_FOOLS) and "Pb" in self.april_fools.get("peacock_blue", []) and genes.dilute[0] == "d":
+            self.peacock = True
 
-            maincolour = colour + str(self.fur_shade)
-            
-            if (self.ext[0] == 'ea' and ((moons > 11 and self.agouti[0] != 'a') or (moons > 35))):
-                return [maincolour] + self.FindRed(genes, moons)[1:]
+        maincolour = colour + str(self.fur_shade)
+        
+        if (self.ext[0] == 'ea' and ((moons > 11 and self.agouti[0] != 'a') or (moons > 35))):
+            return [maincolour] + self.FindRed(genes, moons)[1:]
 
-            rufousing = ""
-            banding = "low"
-            alt_ruf = ""
-            alt_band = ""
-            
-            if ('masked' in self.silvergold and genes.wideband > 15) or (genes.agouti[0] != "a" and genes.ext[0] != "Eg") or (genes.ext[0] not in ['Eg', 'E']):
-                if genes.silver[0] == "I" or genes.brindledbi or (moons < 2 and genes.karp[0] == "K"):
-                    alt_ruf = "_silver"
-                    rufousing = "silver"
-                elif genes.pointgene[0] != "C" or genes.agouti[0] == "Apb" or self.length in ["hairless", "fur-pointed"]:
-                    alt_ruf = f"_{int(genes.rufousing/4)}"
-                    rufousing = "low"
-                else:
-                    alt_ruf = f"_{genes.rufousing}"
-                    rufousing = genes.ruftype
-
-                if genes.wbtype != "chinchilla" and (genes.corin[0] == "sg" or genes.corin[0] == "fg" or (genes.corin[0] != "N" and genes.wbtype == "shaded")):
-                    alt_band = f"_{int(genes.wideband/8)+15}"
-                    banding = "chinchilla"
-                elif genes.wbtype not in ["chinchilla", "shaded"] and (genes.corin[0] == "sh" or genes.ext[0] == 'ec' or (genes.ext[0] == 'ea' and (self.agouti[0] != "a" and moons > 3 or moons > 6))):
-                    alt_band = f"_{int(genes.wideband/5)+12}"
-                    banding = "shaded"
-                else:
-                    alt_band = f"_{genes.wideband}"
-                    banding = genes.wbtype
-
-                if rufousing == "silver":
-                    unders_colour = "lightbasecolours0"
-                    unders_opacity = self.GetSilverUnders(banding)
-                else:
-                    unders_colour = self.FindEumUnders(genes, banding, rufousing, self.unders_ruftype)
-                    if self.unders_ruftype == "rufoused" or banding in ["medium", "high"]:
-                        unders_opacity = 30
-                    else:
-                        unders_opacity = 20
-                
-                colour = colour + alt_ruf + alt_band
-
-                if (genes.ext[0] == 'ea' and ((moons > 7 and genes.agouti[0] != "a") or moons > 19)):
-                    colour = self.FindRed(genes, moons)[1]
-                
+        rufousing = ""
+        banding = "low"
+        alt_ruf = ""
+        alt_band = ""
+        
+        if ('masked' in self.silvergold and genes.wideband > 15) or (genes.agouti[0] != "a" and genes.ext[0] != "Eg") or (genes.ext[0] not in ['Eg', 'E']):
+            if genes.silver[0] == "I" or genes.brindledbi or (moons < 2 and genes.karp[0] == "K"):
+                alt_ruf = "_silver"
+                rufousing = "silver"
+            elif genes.pointgene[0] != "C" or genes.agouti[0] == "Apb" or self.length in ["hairless", "fur-pointed"]:
+                alt_ruf = f"_{int(genes.rufousing/4)}"
+                rufousing = "low"
             else:
-                colour = maincolour
-            self.banding = banding
+                alt_ruf = f"_{genes.rufousing}"
+                rufousing = genes.ruftype
 
+            if genes.wbtype != "chinchilla" and (genes.corin[0] == "sg" or genes.corin[0] == "fg" or (genes.corin[0] != "N" and genes.wbtype == "shaded")):
+                alt_band = f"_{int(genes.wideband/8)+15}"
+                banding = "chinchilla"
+            elif genes.wbtype not in ["chinchilla", "shaded"] and (genes.corin[0] == "sh" or genes.ext[0] == 'ec' or (genes.ext[0] == 'ea' and (self.agouti[0] != "a" and moons > 3 or moons > 6))):
+                alt_band = f"_{int(genes.wideband/5)+12}"
+                banding = "shaded"
+            else:
+                alt_band = f"_{genes.wideband}"
+                banding = genes.wbtype
 
-            return [maincolour, colour, unders_colour, unders_opacity]
+            if rufousing == "silver":
+                unders_colour = "lightbasecolours0"
+                unders_opacity = self.GetSilverUnders(banding)
+            else:
+                unders_colour = self.FindEumUnders(genes, banding, rufousing, self.unders_ruftype)
+                if self.unders_ruftype == "rufoused" or banding in ["medium", "high"]:
+                    unders_opacity = 30
+                else:
+                    unders_opacity = 20
             
-    def FindRed(self, genes, moons, special = None):
+            colour = colour + alt_ruf + alt_band
+
+            if (genes.ext[0] == 'ea' and ((moons > 7 and genes.agouti[0] != "a") or moons > 19)):
+                colour = self.FindRed(genes, moons)[1]
+            
+        else:
+            colour = maincolour
+        self.banding = banding
+
+
+        return [maincolour, colour, unders_colour, unders_opacity]
+            
+    def FindRed(self, genes, moons, special=None):
         unders_colour = 'lightbasecolours0'
         unders_opacity = 0
         maincolour = genes.ruftype
-        if special == 'er':
+        if self.ext[0] == 'er':
             if(genes.eumelanin[0] == 'B'):
                 maincolour = 'rufoused'
             elif(genes.eumelanin[0] == 'b'):
@@ -980,6 +1004,17 @@ class Phenotype(Genotype):
         else:
             alt_ruf = f"_{genes.rufousing}"
             rufousing = genes.ruftype
+
+        if self.ext[0] == 'er':
+            if(genes.eumelanin[0] == 'B'):
+                alt_ruf = f"_{int(genes.rufousing/4)+6}"
+                rufousing = "rufoused"
+            elif(genes.eumelanin[0] == 'b'):
+                alt_ruf = f"_{int(genes.rufousing/4)+3}"
+                rufousing = "medium"
+            else:
+                alt_ruf = f"_{int(genes.rufousing/4)}"
+                rufousing = "low"
 
         if special == "nosilver":
             alt_band = f"_{int(genes.wideband/5)+4}"

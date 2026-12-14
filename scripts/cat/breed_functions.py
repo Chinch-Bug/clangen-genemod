@@ -118,7 +118,7 @@ class Breed_generator:
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         genoclass.unders_ruf = ''
         genoclass.unders_rufsum = 0
         
@@ -140,10 +140,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
             
         genoclass.body_value = randint(genoclass.body_indexes[2]+1, genoclass.body_indexes[3])
         genoclass.height_value = randint(genoclass.height_indexes[3]+1, genoclass.height_indexes[4])
@@ -227,7 +223,7 @@ class Breed_generator:
         genoclass.unders_ruf = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genoclass.wideband = randint(4, 11)
         genoclass.rufousing = 8
@@ -235,10 +231,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.unders_ruf += '2'
             genoclass.tickgenes += '2'
-
-        for i in range(0, 4):
-            genoclass.bengal += '0'
-            genoclass.sokoke += '0'
 
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
 
@@ -266,6 +258,13 @@ class Breed_generator:
         for i in range(2):
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
+
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.38:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         # curl + fold
         genoclass.curl = ["Cu", "Cu"]
@@ -296,6 +295,12 @@ class Breed_generator:
         # ALBINO
 
         genoclass.pointgene = ["C", "C"]
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.85:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         genoclass.body_value = randint(genoclass.body_indexes[0]+1, genoclass.body_indexes[1])
         
@@ -350,7 +355,7 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genesmild = ["2", "2", "1", "1", "1", "1", "1", "0", "0", "0", "0", "0", "0"]
 
@@ -360,9 +365,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
 
         genoclass.body_value = randint(genoclass.body_indexes[1]+1, genoclass.body_indexes[2])
         
@@ -416,7 +418,7 @@ class Breed_generator:
         genoclass.wideband = choices([choice([0, 1, 2, 3]), choice([4, 5, 6, 7]), choice([8, 9, 10, 11])], weights=genoclass.odds["wideband_kittypet"][:-2])[0]
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         for i in range(0, 4):
             genoclass.tickgenes += '0'
             genoclass.ticksum += int(genoclass.tickgenes[i])
@@ -424,10 +426,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
         
         genoclass.breeds["Arabian Mau"] = 100
         return genoclass
@@ -610,8 +608,17 @@ class Breed_generator:
             else:
                 genoclass.agouti[i] = "A"
 
+            for i in range(2):
+                if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.04:
+                    genoclass.mack[i] = "mcs"
+                elif genoclass.odds["blotched"] > 0 and random() < 0.5:
+                    genoclass.mack[i] = "mc"
+                else:
+                    genoclass.mack[i] = "Mc"
+
         if genoclass.agouti == ['a', 'a'] and random() > 0.25:
             genoclass.agouti = ['A', 'a']
+            
 
         genoclass.ticked = ["ta", "ta"]
 
@@ -669,6 +676,12 @@ class Breed_generator:
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
 
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.71:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
+
         genoclass.breeds["Birman"] = 100
         return genoclass
     
@@ -694,6 +707,12 @@ class Breed_generator:
         for i in range(2):
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.65:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         #sunshine
 
@@ -753,14 +772,10 @@ class Breed_generator:
 
         genoclass.wideband = choices([choice([0, 1, 2, 3]), choice([4, 5, 6, 7]), choice([8, 9, 10, 11])], weights=genoclass.odds["wideband_kittypet"][:-2])[0]
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
         
         genoclass.breeds["Ceylon"] = 100
         return genoclass
@@ -808,9 +823,15 @@ class Breed_generator:
         for i in range(2):
             genoclass.agouti[i] = "a"
 
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.55:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
+
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
@@ -819,10 +840,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
         
         genoclass.breeds[choice(["Korat", "Chartreux"])] = 100
         if genoclass.breeds.get("Korat", False):
@@ -890,16 +907,12 @@ class Breed_generator:
 
 
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         genoclass.wideband = choices([choice([0, 1, 2, 3]), choice([4, 5, 6, 7]), choice([8, 9, 10, 11])], weights=genoclass.odds["wideband_kittypet"][:-2])[0]
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
 
         genoclass.height_value = randint(genoclass.height_indexes[3]+1, genoclass.height_indexes[9])
         
@@ -917,6 +930,12 @@ class Breed_generator:
         # YORK, WIREHAIR, LAPERM, CORNISH, URAL, TENN, FLEECE
 
         genoclass.cornish = ["r", "r"]
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.3:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         genoclass.breeds[choice(["Cornish Rex", "German Rex"])] = 100
         
@@ -940,6 +959,12 @@ class Breed_generator:
         # YORK, WIREHAIR, LAPERM, CORNISH, URAL, TENN, FLEECE
 
         genoclass.sedesp = ["re", "re"]
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.13:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         for i in range(2):
             if randint(1, 50) == 1:
@@ -1020,15 +1045,21 @@ class Breed_generator:
             genoclass.silver = ["i", "i"]
 
         # MACKEREL
+        for i in range(2):
+            if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.11:
+                genoclass.mack[i] = "mcs"
+            elif genoclass.odds["blotched"] > 0 and random() < 0.21:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
-        genoclass.mack = ["Mc", "Mc"]
         genoclass.ticked = ["ta", "ta"]
 
 
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genoclass.wideband = choice([4, 5, 6, 7, 8, 9, 10, 11])
         genoclass.rufousing = randint(3, 5)
@@ -1044,14 +1075,11 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
         
         genoclass.breeds[choice(["Egyptian Mau", "Savannah"])] = 100
 
         if genoclass.breeds.get('Savannah', False):
+            genoclass.mack = ["Mc", "Mc"]
             genoclass.blacknose = random() < 0.25
             genoclass.breakthrough = True
             genoclass.ticked[0] = "Ta" if random() < 0.065 else "ta"
@@ -1145,7 +1173,7 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
@@ -1154,10 +1182,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
 
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
         
@@ -1205,6 +1229,14 @@ class Breed_generator:
                 genoclass.pointgene[i] = "cs"
             else:
                 genoclass.pointgene[i] = "C"
+
+        for i in range(2):
+            if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.18:
+                genoclass.mack[i] = "mcs"
+            elif genoclass.odds["blotched"] > 0 and random() < 0.04:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         #  manx + kab + toybob + jbob + kub + ring
 
@@ -1315,16 +1347,13 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
         
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
         
@@ -1424,7 +1453,7 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
@@ -1433,10 +1462,6 @@ class Breed_generator:
         for i in range(0, 4):
             genoclass.bengal += '0'
             genoclass.bengsum += int(genoclass.bengal[i])
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
-            genoclass.soksum += int(genoclass.sokoke[i])
 
         genoclass.longtype = "long"
         genoclass.breeds["Lin-Qing Lion cat"] = 100
@@ -1579,6 +1604,12 @@ class Breed_generator:
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
 
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.79:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
+
 
         #  manx + kab + toybob + jbob + kub + ring
 
@@ -1623,6 +1654,14 @@ class Breed_generator:
             genoclass.karp = ["K", "K"]
         elif random() < 0.05:
             genoclass.karp[0] = "K"
+
+        for i in range(2):
+            if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.23:
+                genoclass.mack[i] = "mcs"
+            elif genoclass.odds["blotched"] > 0 and random() < 0.47:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         # munch + poly + altai
 
@@ -1682,6 +1721,12 @@ class Breed_generator:
             if random() < 0.125:
                 genoclass.ext[i] = "ea"
 
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.5:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
+
         genoclass.height_value = randint(genoclass.height_indexes[3]+1, genoclass.height_indexes[6])
 
         genoclass.longtype = "long"
@@ -1722,6 +1767,14 @@ class Breed_generator:
             else:
                 genoclass.agouti[i] = "A"
 
+        for i in range(2):
+            if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.19:
+                genoclass.mack[i] = "mcs"
+            elif genoclass.odds["blotched"] > 0 and random() < 0.41:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
+
         genoclass.ticked = ["ta", "ta"]
 
 
@@ -1756,6 +1809,12 @@ class Breed_generator:
         for i in range(2):
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.2:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         genoclass.body_value = randint(genoclass.body_indexes[4]+1, genoclass.body_indexes[6])
         
@@ -1803,6 +1862,13 @@ class Breed_generator:
                 genoclass.poly[0] = "Pd"
 
         # TICKED
+        for i in range(2):
+            if genoclass.odds["atypical_mackerel"] > 0 and random() < 0.06:
+                genoclass.mack[i] = "mcs"
+            elif genoclass.odds["blotched"] > 0 and random() < 0.77:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         genoclass.ticked = ["ta", "ta"]
 
@@ -1873,7 +1939,7 @@ class Breed_generator:
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 4
         
         genoclass.wideband = randint(4, 7)
         genoclass.rufousing = randint(3, 5)
@@ -1886,9 +1952,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '2'
         
         genoclass.breeds["Pixie-Bob"] = 100
         return genoclass
@@ -2008,16 +2071,13 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
 
         genoclass.body_value = randint(genoclass.body_indexes[2]+1, genoclass.body_indexes[4])
         genoclass.fur_shade = randint(0, 2)
@@ -2038,6 +2098,12 @@ class Breed_generator:
         for i in range(2):
             if randint(1, 50) == 1:
                 genoclass.dilutemd[i] = "Dm"
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.56:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         #sunshine
 
@@ -2143,7 +2209,7 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genoclass.wideband = choices([choice([0, 1, 2, 3]), choice([4, 5, 6, 7]), choice([8, 9, 10, 11])], weights=genoclass.odds["wideband_kittypet"][:-2])[0]
         for i in range(0, 4):
@@ -2151,9 +2217,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
 
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
         genoclass.height_value = randint(genoclass.height_indexes[1]+1, genoclass.height_indexes[3])
@@ -2239,7 +2302,7 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 6
 
         genoclass.wideband = choice([4, 5, 6, 7, 8, 9, 10, 11])
         genoclass.rufousing = randint(3, 5)
@@ -2249,9 +2312,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '2'
             
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
         
@@ -2269,6 +2329,12 @@ class Breed_generator:
     
         for i in range(2):
             genoclass.sedesp[i] = "hr"
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.11:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
 
         # curl
 
@@ -2435,7 +2501,7 @@ class Breed_generator:
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         genoclass.wideband = choice([4, 5, 6, 7, 8, 9, 10, 11])
 
@@ -2451,9 +2517,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '2'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
         
         genoclass.breeds["Toyger"] = 100
         return genoclass
@@ -2479,6 +2542,12 @@ class Breed_generator:
         # ALBINO
 
         genoclass.pointgene = ["C", "C"]
+
+        for i in range(2):
+            if genoclass.odds["blotched"] > 0 and random() < 0.5:
+                genoclass.mack[i] = "mc"
+            else:
+                genoclass.mack[i] = "Mc"
             
         genoclass.body_value = randint(genoclass.body_indexes[3]+1, genoclass.body_indexes[4])
         
@@ -2622,7 +2691,7 @@ class Breed_generator:
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genoclass.wideband = choices([choice([0, 1, 2, 3]), choice([4, 5, 6, 7]), choice([8, 9, 10, 11])], weights=genoclass.odds["wideband_kittypet"][:-2])[0]
         for i in range(0, 4):
@@ -2635,9 +2704,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += choice(genesmild)
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
         
         genoclass.breeds["Ocicat"] = 75
         genoclass.breeds["Bengal"] = 25
@@ -2669,16 +2735,13 @@ class Breed_generator:
 
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
 
         for i in range(0, 4):
             genoclass.tickgenes += '0'
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
             
         genoclass.body_value = randint(genoclass.body_indexes[0], genoclass.body_indexes[1])
         
@@ -2839,7 +2902,7 @@ class Breed_generator:
         genoclass.spotted = ''
         genoclass.tickgenes = ''
         genoclass.bengal = ''
-        genoclass.sokoke = ''
+        genoclass.sokoke = 0
         
         genoclass.wideband = choice([4, 5, 6, 7, 8, 9, 10, 11])
         genoclass.rufousing = randint(3, 5)
@@ -2852,9 +2915,6 @@ class Breed_generator:
 
         for i in range(0, 4):
             genoclass.bengal += '0'
-
-        for i in range(0, 4):
-            genoclass.sokoke += '0'
             
         genoclass.body_value = randint(genoclass.body_indexes[4]+1, genoclass.body_indexes[5])
         
@@ -2900,7 +2960,7 @@ class Breed_checker:
             return False
         if phenotype.eumelanin[0] != "B" and phenotype.silver[0] != "I":
             return False
-        if phenotype.wideband > 11 or phenotype.soksum > 3:
+        if phenotype.wideband > 11 or phenotype.sokoke > 3:
             return False
         return True
     @staticmethod
@@ -2924,7 +2984,7 @@ class Breed_checker:
             return False
         if phenotype.dilute[0] == "d" or phenotype.pointgene[0] != "C" or phenotype.eumelanin[0] != "B" or phenotype.mack[0] == "mc":
             return False
-        if phenotype.wideband > 11 or phenotype.soksum > 3 or phenotype.spotsum < 6:
+        if phenotype.wideband > 11 or phenotype.sokoke > 3 or phenotype.spotsum < 6:
             return False
         return True
 
@@ -2964,7 +3024,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -2986,7 +3046,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3008,7 +3068,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3062,7 +3122,7 @@ class Breed_checker:
 
         if phenotype.pointgene[0] != "C":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3088,7 +3148,7 @@ class Breed_checker:
         if phenotype.white[0] in ["wg", "wt", "wsal"]:
             return False
         if phenotype.agouti[0] == "A" and (phenotype.ticked[0] != "ta" or phenotype.mack[0] == "mc" or phenotype.wideband > 11 or\
-                                            phenotype.ticksum > 3 or phenotype.bengsum > 3 or phenotype.soksum > 3):
+                                            phenotype.ticksum > 3 or phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if 'o' not in phenotype.sexgene and phenotype.dilute[0] == "d":
             return False
@@ -3110,7 +3170,7 @@ class Breed_checker:
             return False
         if phenotype.agouti[0] == "Apb":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
     
         if phenotype.white[0] != "w" or phenotype.pointgene[0] not in ["C", "cb"] or (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
@@ -3139,7 +3199,7 @@ class Breed_checker:
             return False
         if phenotype.agouti[0] != "A" or 'O' in phenotype.sexgene or phenotype.silver[0] == "I" or phenotype.white[0] != "w":
             return False
-        if phenotype.bengsum > 3 or phenotype.soksum > 3:
+        if phenotype.bengsum > 3 or phenotype.sokoke > 3:
             return False
 
         if phenotype.pointgene[0] != "cb" or phenotype.ticked[0] != "ta" or (phenotype.mack[0] != "mc" and phenotype.spotsum < 6):
@@ -3185,7 +3245,7 @@ class Breed_checker:
             return False
         if phenotype.agouti[0] == "Apb":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
 
         if phenotype.pointgene[0] != "cs" or phenotype.white[0] != 'wg':
@@ -3211,7 +3271,7 @@ class Breed_checker:
 
         if phenotype.pointgene[0] != "C":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3234,7 +3294,7 @@ class Breed_checker:
 
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3262,7 +3322,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] != "A" or (phenotype.wideband > 11 or phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] != "A" or (phenotype.wideband > 11 or phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
 
         if phenotype.eumelanin[0] != "B" or phenotype.white[0] != 'w':
@@ -3336,7 +3396,7 @@ class Breed_checker:
             return False
         if phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3365,7 +3425,7 @@ class Breed_checker:
             return False
         if phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3387,7 +3447,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] == "Dm":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3412,14 +3472,14 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene or 'cb' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3 or phenotype.wideband > 11):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3 or phenotype.wideband > 11):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
 
         if phenotype.eumelanin[0] != "B" or 'O' in phenotype.sexgene or phenotype.dilute[0] != "D" or phenotype.white[0] != "w" or phenotype.pointgene[0] != "C":
             return False
-        if phenotype.ticked[0] != "ta" or phenotype.mack[0] != "Mc" or phenotype.spotsum < 6:
+        if phenotype.ticked[0] != "ta" or phenotype.spotsum < 6:
             return False
     
         
@@ -3444,7 +3504,7 @@ class Breed_checker:
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3470,7 +3530,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene or 'cb' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3516,7 +3576,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3539,7 +3599,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3559,7 +3619,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] != "A" or (phenotype.wideband > 11 or phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] != "A" or (phenotype.wideband > 11 or phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
 
         if 'O' in phenotype.sexgene or phenotype.dilute[0] == 'd' or phenotype.white[0] != 'w':
@@ -3587,7 +3647,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3632,7 +3692,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3655,7 +3715,7 @@ class Breed_checker:
             return False
         if phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3700,7 +3760,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3725,7 +3785,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene or 'cs' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3 or phenotype.ticked[0] != "Ta"):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3 or phenotype.ticked[0] != "Ta"):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3750,7 +3810,7 @@ class Breed_checker:
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3777,7 +3837,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3806,7 +3866,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3832,7 +3892,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3855,7 +3915,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3885,7 +3945,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3912,7 +3972,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3940,7 +4000,7 @@ class Breed_checker:
         if phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -3973,7 +4033,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene or 'cb' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3 or phenotype.ticked[0] == "Ta"):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3 or phenotype.ticked[0] == "Ta"):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4032,7 +4092,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4054,7 +4114,7 @@ class Breed_checker:
         if phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4112,7 +4172,7 @@ class Breed_checker:
             return False
         if phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4139,7 +4199,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene or 'cb' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4186,7 +4246,7 @@ class Breed_checker:
         if phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4216,7 +4276,7 @@ class Breed_checker:
             return False
         if phenotype.silver[0] == 'I' or phenotype.pointgene[0] not in ["C", "cs"] or phenotype.ticked[0] == "Ta" or phenotype.wideband > 11:
             return False
-        if phenotype.soksum < 6 or phenotype.mack[0] != "mc" or phenotype.bengsum > 3:
+        if phenotype.sokoke < 6 or phenotype.mack[0] != "mc" or phenotype.bengsum > 3:
             return False
         
         return "Sokoke"
@@ -4234,7 +4294,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] == "Dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4256,7 +4316,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] == "Dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4279,7 +4339,7 @@ class Breed_checker:
         if phenotype.dilutemd[0] == "Dm" or phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4303,7 +4363,7 @@ class Breed_checker:
         if phenotype.pinkdilute[0] == "dp":
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3 or phenotype.wideband > 11):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3 or phenotype.wideband > 11):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4329,7 +4389,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4356,7 +4416,7 @@ class Breed_checker:
             return False
         if phenotype.silver[0] == 'I' or phenotype.pointgene[0] != "C" or phenotype.ticked[0] == "Ta" or phenotype.wideband > 11:
             return False
-        if phenotype.bengsum < 6 or phenotype.mack[0] != "Mc" or phenotype.soksum > 3:
+        if phenotype.bengsum < 6 or phenotype.mack[0] != "Mc" or phenotype.sokoke > 3:
             return False
         
         return "Toyger"
@@ -4377,7 +4437,7 @@ class Breed_checker:
         if (('cm' in phenotype.pointgene or 'c' in phenotype.pointgene) and phenotype.pointgene[0] != "C"):
             return False
 
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3):
             return False
         if phenotype.agouti[0] == "Apb":
             return False
@@ -4406,7 +4466,7 @@ class Breed_checker:
             return False
         if phenotype.dilutemd[0] != "dm" or phenotype.pinkdilute[0] == "dp":
             return False
-        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.soksum > 3 or phenotype.ticked[0] == "Ta"):
+        if phenotype.agouti[0] == "A" and (phenotype.bengsum > 3 or phenotype.sokoke > 3 or phenotype.ticked[0] == "Ta"):
             return False
         if phenotype.agouti[0] == "Apb":
             return False

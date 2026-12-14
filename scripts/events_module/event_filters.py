@@ -878,7 +878,7 @@ def _check_cat_group(cat, groups: List[str], already_involved_cats: dict) -> boo
     for tag in groups:
         if "match" in tag:  # checks if group matches with the tagged cat
             cat_to_match = tag.replace("match:", "")
-            if cat.status.group == already_involved_cats[cat_to_match].status.group:
+            if cat.status.group_ID == already_involved_cats[cat_to_match].status.group_ID:
                 if is_exclusionary:
                     return False
             else:

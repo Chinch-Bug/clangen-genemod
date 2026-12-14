@@ -385,7 +385,7 @@ def accurate_porting(cat, info):
         cat.phenotype.ticked = ["ta", "ta"]
         cat.phenotype.mack = ["mc", "mc"]
         if main_colour["pattern"] == "sokoke" or (not cat.chimerapheno and patch_colour["pattern"] == "sokoke"):
-            cat.phenotype.sokoke = "2222"
+            cat.phenotype.sokoke = 8
     elif main_colour["pattern"] in ["tabby", "mackerel", "speckled", "rosette", "masked", "bengal"] or (not cat.chimerapheno and patch_colour["pattern"] in ["tabby", "mackerel", "speckled", "rosette", "masked", "bengal"]):
         cat.phenotype.ticked = ["ta", "ta"]
         cat.phenotype.mack[0] = "Mc"
@@ -418,7 +418,7 @@ def accurate_porting(cat, info):
             cat.chimerapheno.ticked = ["ta", "ta"]
             cat.chimerapheno.mack = ["mc", "mc"]
             if patch_colour["pattern"] == "sokoke":
-                cat.chimerapheno.sokoke = "2222"
+                cat.chimerapheno.sokoke = 8
         elif patch_colour["pattern"] in ["tabby", "mackerel", "speckled", "rosette", "masked", "bengal"]:
             cat.chimerapheno.ticked = ["ta", "ta"]
             cat.chimerapheno.mack[0] = "Mc"

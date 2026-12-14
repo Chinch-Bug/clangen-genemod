@@ -1005,19 +1005,21 @@ def create_cat(cat, phenotype, cat_sprite, sprite_age, season_override, merle=Fa
         charc = apply_stripe_colour(charc, stripe_colour, coloursurface, is_red)
         stripebase.blit(charc, (0, 0))
         
-        if phenotype.soktype != "normal markings" or phenotype.ghosting[0] == "Gh":
+        if phenotype.sokoke > 0 or phenotype.ghosting[0] == "Gh":
             golden_gradient = pygame.Surface((sprites.size, sprites.size), pygame.HWSURFACE | pygame.SRCALPHA)
             golden_gradient2 = sprites.sprites["sokoke gradient" + cat_sprite].copy()
-            
-            golden_gradient.blit(golden_gradient2, (0, 0))
-            golden_gradient.blit(golden_gradient2, (0, 0))
 
-            if phenotype.soktype == "full faded":
-                golden_gradient2.set_alpha(100)
-            elif phenotype.soktype == "mild fading" or phenotype.ghosting[0] == "Gh":
-                golden_gradient.blit(golden_gradient2, (0, 0))
+            opacity = 25*phenotype.sokoke
+            if phenotype.ghosting[0] == "Gh":
+                opacity = min(255, opacity+75)
 
-            golden_gradient.blit(golden_gradient2, (0, 0))
+            golden_gradient.fill((255, 255, 255, 255))
+            golden_gradient.blit(golden_gradient2, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+            golden_gradient2 = golden_gradient.copy()
+            golden_gradient2.fill((255, 255, 255, opacity), special_flags=pygame.BLEND_RGBA_MULT)
+            golden_gradient.fill((255, 255, 255, 255))
+            golden_gradient.blit(golden_gradient2, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+
             golden_gradient.blit(create_charcoal_base(is_red=is_red, is_amber=is_amber), (0, 0))
 
             stripebase.blit(golden_gradient, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
