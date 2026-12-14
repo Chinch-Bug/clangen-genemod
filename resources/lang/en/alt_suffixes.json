@@ -111,76 +111,60 @@
             "whisper", "winder", "wing", "wisp"
         ],
         "SPEAKER" : [
-            "beam", "bellow", "billow", "bird", "blare", "breath", "bug", "buzz", 
-            "call", "caller", "chatter", "chirp", "chitter", "clamour", "cluster", "crest", "croak", "crow", "cry", 
-            "deluge", "drizzle", 
-            "fly", "frill", 
-            "gale", 
-            "hive", "hoot", "howl", "hum", 
+            "bellow", "bird", "breath", "buzz", 
+            "call", "caller", "clamour", "crow", "cry", 
+            "howl", 
             "jaw", 
             "lion", 
-            "melody", "mind", 
             "nudge", 
-            "plume", "pollen", "pop", "prod", "purr", 
-            "rain", "ray", "ridge", "rise", "roar", "rumble", 
-            "saunter", "screech", "song", "spire", "spore", "stomp", "sun", "swarm", 
-            "throat", "thunder", "tongue", "tweet", 
+            "pollen", "purr", 
+            "roar", 
+            "song", "spore", "sun", "swarm", 
+            "throat", "thunder", 
             "voice", 
-            "waltz", "whistle", "wolf",
-            "yowl"
+            "wolf"
         ],
         "MEDIATOR" : [
-            "balm", "bay", "beam", "breath", "bug", "buzz", 
-            "chatter", "chirp", "chitter", "cluster", "cove", "crack", "croak", 
-            "dove", "drizzle", 
+            "balm", "beam", "breath", 
+            "cluster", "crack", 
+            "dove", 
             "ear", 
-            "glade", 
-            "hive", "hollow", "honey", "hoot", "hum", 
-            "lull", "lullaby", 
-            "meadow", "melody", "melt", "mint", "moss", 
+            "hive", "honey", 
+            "lull", 
+            "melody", "melt", 
             "nudge", 
             "prod", "purr", 
-            "rain", "ray", "rumble", "rustle", 
-            "serenade", "shade", "shore", "song", "sun", "swarm", 
-            "throat", "tongue", "trill", "tweet", 
-            "valley", "voice", 
-            "whistle"
+            "ray", 
+            "shade", "song", "sun", "swarm", 
+            "valley"
         ],
         "CLEVER" : [
             "bluff", "bright", 
             "crow", 
-            "dweller", 
-            "echo", 
-            "flurry", "fox", 
-            "gleam", "glimmer", "glow", 
-            "ivy", 
-            "jay", 
-            "lake", "light", 
-            "path", "pod", "point", "pond", "pool", "prowl", 
-            "raven",
-            "sand", "seeker", "shimmer", "shine", "sleuth", "spin", "spinner", 
-            "tamp", "trail", "trap", "trapper", "twist", 
-            "vine", 
-            "web", "willow"
-        ],
-        "INSIGHTFUL" : [
-            "bellow", "blare", "bright", "bug", 
-            "call", "caller", "clamour", "cluster", "crow", "cry", 
-            "dart", 
             "echo", 
             "fox", 
             "gleam", "glimmer", "glow", 
-            "hive", "howl", 
-            "ivy", 
             "jay", 
+            "light", 
+            "path", "point", 
+            "raven",
+            "seeker", "shimmer", "shine", "sleuth", 
+            "trail", "trap", "trapper", 
+            "web"
+        ],
+        "INSIGHTFUL" : [
+            "bright", 
+            "clamour", "cluster", "crow", 
+            "dart", 
+            "gleam", "glimmer", "glow", 
+            "hive", "howl", 
             "lake", "light", 
-            "path", "pod", "point", "pond", "pool", "prowl", 
-            "raven", "roar", 
-            "screech", "seeker", "shimmer", "shine", "sleuth", "swarm", 
-            "tamp", "thunder", "trail", "trap", "trapper", "tumble", 
-            "vine", "vision", 
-            "web", "willow", 
-            "yowl"
+            "path", "point", "pond", "pool", 
+            "raven", 
+            "seeker", "shimmer", "shine", "sleuth", 
+            "trail", "trap", "trapper", 
+            "vision", 
+            "web", "willow"
         ],
         "SENSE" : [
             "bat", 
@@ -198,17 +182,14 @@
         ],
         "KIT" : [
             "bloom", "blossom", "bud", 
-            "cave", "chirp", "clover", "croak", 
-            "drip", "drizzle", 
-            "ear", "egg", 
-            "fern", "flower", "flutter", 
+            "cave", "chirp", 
+            "fern", "flower", 
             "glade", 
-            "hollow", "honey", "hoot", "hum", 
+            "hollow", "honey", "hum", 
             "lull", "lullaby", 
-            "meadow", "melody", "mint", "moss", 
+            "meadow", "melody", "moss", 
             "nest", 
             "petal", "poppy", "purr", 
-            "rain", "rumble", "rustle", 
             "serenade", "shade", "song", 
             "trill", "tweet", 
             "valley", 
@@ -3890,16 +3871,16 @@
                 "ash", "cinder", "dust", "fleck", "freckle", "speckle"
             ],
             "spotted" : [
-                "dapple", "spot", "fleck", "freckle", "speckle", "pebble"
+                "dapple", "spot", "fleck", "freckle", "speckle", "pebble", "mottle"
             ],
             "swirled" : [
-                "whorl", "swirl", "spiral", "ripple", "blotch"
+                "whorl", "swirl", "briar", "bramble", "ripple", "blotch"
             ],
             "striped" : [
-                "briar", "bramble", "stripe", "streak", "ripple"
+                "tiger", "stripe", "streak", "ripple"
             ],
             "patchy" : [
-                "patch", "puddle", "splash"
+                "patch", "puddle", "splash", "dapple", "shade", "smudge"
             ],
             "white_patchy" : [
                 "frost", "ice", "snow", "freeze"
@@ -3912,7 +3893,7 @@
             ],
             "longhair" : [
                 "down", "fleece", "wool", "mane", "ruff", "bush", "brush",
-                "fluff", "tuft", "feather", "frond", "foam", "froth", "puff",
+                "fluff", "tuft", "feather", "frond", "foam",
                 "frill", "moss"
             ]
         },
