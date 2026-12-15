@@ -115,6 +115,22 @@ def handle_nutrition(cat: Cat, nutrition_info: dict) -> None:
     elif cat_nutrition.percentage <= STARV_PERCENTAGE:
         illness = "starving"
 
+    # handle stunting
+    if cat_nutrition.percentage <= MAL_PERCENTAGE:
+        if cat.status.age.is_baby():
+            cat.phenotype.height_multiplier -= 0.02
+        elif cat.moons < 12 or cat.moons < 24 and cat.phenotype.growth_pattern == "slow":
+            change = 0
+            if cat_nutrition.percentage <= STARV_PERCENTAGE:
+                change = 0.02
+            else:
+                change = 0.01
+            if cat.phenotype.growth_pattern == "slow":
+                change /= 2
+            cat.phenotype.height_multiplier -= change
+
+
+
     # handle the gaining/healing illness
     if heal:
         event = generate_condition_event(

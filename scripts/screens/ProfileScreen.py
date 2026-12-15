@@ -894,9 +894,9 @@ class ProfileScreen(Screens):
             output += "size: " + the_cat.phenotype.height_label
             if get_clan_setting("showheight"):
                 if get_clan_setting("metric_toggle"):
-                    output += f" ({the_cat.phenotype.shoulder_height * 2.54:.2f} cm)"
+                    output += f" ({the_cat.phenotype.shoulder_height * the_cat.phenotype.height_multiplier * 2.54:.2f} cm)"
                 else:
-                    output += " ("+ str(the_cat.phenotype.shoulder_height) +"\")"
+                    output += f" ({the_cat.phenotype.shoulder_height * the_cat.phenotype.height_multiplier:.2f}\")"
 
         # ACCESSORY
         if the_cat.pelt.accessory:
@@ -1381,7 +1381,7 @@ class ProfileScreen(Screens):
         if self.the_cat.chimerapheno and self.the_cat.chimerapheno.merlepattern:
             self.info_list += f"Chimera Pseudo-Merle Markings: {self.the_cat.chimerapheno.merlepattern}\n"
 
-        self.info_list += f"Body Type Value: {self.the_cat.phenotype.body_value}, Height Value: {self.the_cat.phenotype.height_value}, Growth Pattern: {self.the_cat.phenotype.growth_pattern}\n"
+        self.info_list += f"Body Type Value: {self.the_cat.phenotype.body_value}, Height Value: {self.the_cat.phenotype.height_value}, Growth Pattern: {self.the_cat.phenotype.growth_pattern}, Height Multiplier: {self.the_cat.phenotype.height_multiplier:.3f}\n"
         
         
 

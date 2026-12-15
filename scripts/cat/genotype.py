@@ -124,8 +124,8 @@ class Genotype:
         self.body_value = 0
         self.height_value = 0
         self.shoulder_height = 0
+        self.height_multiplier = 0
         self.body_label = ""
-        self.height_label = ""
         self.growth_pattern = ""
 
         self.refraction = False
@@ -255,8 +255,21 @@ class Genotype:
         self.body_value = jsonstring.get("body_type", randint(1, sum(self.body_ranges)))
         self.height_value = jsonstring.get("height", randint(1, sum(self.height_ranges)))
         self.shoulder_height = jsonstring.get("shoulder_height", 0)
+        self.height_multiplier = jsonstring.get("height_multiplier", 0)
         self.body_label = jsonstring.get("body_type_label", '')
         self.growth_pattern = jsonstring.get("growth_pattern", "average")
+
+        if self.height_multiplier == 0:
+            self.height_multiplier = 1
+            if 'Y' in self.sexgene:
+                self.height_multiplier *= 1.075
+                self.shoulder_height /= 1.075
+            elif len(self.sexgene) == 1:
+                self.height_multiplier *= 0.9
+                self.shoulder_height /= 0.9
+            if self.growth_pattern == "runt":
+                self.height_multiplier *= 0.85
+                self.shoulder_height /= 0.85
 
         self.GeneSort()
         self.PolyEval()
@@ -353,6 +366,7 @@ class Genotype:
             "body_type_label" : self.body_label,
             "height" : self.height_value,
             "shoulder_height" : self.shoulder_height,
+            "height_multiplier": self.height_multiplier,
             "growth_pattern": self.growth_pattern,
 
             "breeds" : self.breeds,
@@ -1312,72 +1326,52 @@ class Genotype:
     
     def VerifyHeight(self):
         height = self.shoulder_height
-        if self.growth_pattern == "runt":
-            height /= 0.85
         if self.munch[0] == 'Mk':
             height *= 1.5
-        if 'Y' in self.sexgene[0]:
-            height /= 1.075
         height = round(height, 2)
+        height_label_ranges = self.odds["height_label_ranges"]
 
-        if height <= 5.00:
-            self.shoulder_height = 5.00
+        if height <= height_label_ranges["teacup"][0]:
+            self.shoulder_height = height_label_ranges["teacup"][0]
 
             if self.munch[0] == 'Mk':
                 self.shoulder_height /= 1.5
-            if 'Y' in self.sexgene:
-                self.shoulder_height *= 1.1
             self.shoulder_height = round(self.shoulder_height, 2)
 
             if self.height_value > self.height_indexes[0]:
                 self.height_value = randint(1, self.height_indexes[0])
             return
-        elif height >= 15.00:
-            self.shoulder_height = 15.00
+        elif height >= height_label_ranges["goliath"][1]:
+            self.shoulder_height = height_label_ranges["goliath"][1]
 
-            if self.growth_pattern == "runt":
-                self.shoulder_height *= 0.85
             if self.munch[0] == 'Mk':
                 self.shoulder_height /= 1.5
-            if 'Y' in self.sexgene:
-                self.shoulder_height *= 1.1
             self.shoulder_height = round(self.shoulder_height, 2)
             
             if self.height_value <= self.height_indexes[8]:
                 self.height_value = randint(self.height_indexes[8]+1, self.height_indexes[9])
             return
-        elif 6.01 > height > 5.00:
-            if self.height_indexes[0] >= self.height_value or self.height_value > self.height_indexes[1]:
-                self.height_value = randint(self.height_indexes[0]+1, self.height_indexes[1])
-            return
-        elif 7.51 > height > 6.00:
-            if self.height_indexes[1] >= self.height_value or self.height_value > self.height_indexes[2]:
-                self.height_value = randint(self.height_indexes[1]+1, self.height_indexes[2])
-            return
-        elif 9 > height > 7.50:
-            if self.height_indexes[2] >= self.height_value or self.height_value > self.height_indexes[3]:
-                self.height_value = randint(self.height_indexes[2]+1, self.height_indexes[3])
-            return
-        elif 11.01 > height > 8.99:
-            if self.height_indexes[3] >= self.height_value or self.height_value > self.height_indexes[4]:
-                self.height_value = randint(self.height_indexes[3]+1, self.height_indexes[4])
-            return
-        elif 12.50 > height > 11.00:
-            if self.height_indexes[4] >= self.height_value or self.height_value > self.height_indexes[5]:
-                self.height_value = randint(self.height_indexes[4]+1, self.height_indexes[5])
-            return
-        elif 13.50 > height > 12.49:
-            if self.height_indexes[5] >= self.height_value or self.height_value > self.height_indexes[6]:
-                self.height_value = randint(self.height_indexes[5]+1, self.height_indexes[6])
-            return
-        elif 14.50 > height > 13.49:
-            if self.height_indexes[6] >= self.height_value or self.height_value > self.height_indexes[7]:
-                self.height_value = randint(self.height_indexes[6]+1, self.height_indexes[7])
-            return
-        elif 15.00 > height > 14.49:
-            if self.height_indexes[7] >= self.height_value or self.height_value > self.height_indexes[8]:
-                self.height_value = randint(self.height_indexes[7]+1, self.height_indexes[8])
-            return
+        else:
+            for i, label in enumerate(list(height_label_ranges.keys())[1:-1]):
+                if height_label_ranges[label][1] >= height >= height_label_ranges[label][0]:
+                    if self.height_indexes[i] >= self.height_value or self.height_value > self.height_indexes[i+1]:
+                        self.height_value = randint(self.height_indexes[i]+1, self.height_indexes[i+1])
+                    return
+
+    @property
+    def height_label(self):
+        height_ranges = self.odds["height_label_ranges"]
+        height = self.shoulder_height
+        if self.munch[0] == 'Mk':
+            height *= 1.5
+        height *= self.height_multiplier
+        height = round(height, 2)
+
+        for label, range in height_ranges.items():
+            if height >= range[0] and height <= range[1]:
+                return label
+        return "goliath" if height > height_ranges["goliath"][1] else "teacup"
+
 
     def PolyEval(self):
         wbtypes = ["low", "medium", "high", "shaded", "chinchilla"]
@@ -1477,7 +1471,8 @@ class Genotype:
 
         body_types = ['snub-nosed cobby', 'cobby', 'semi-cobby', 'intermediate', 'semi-lanky', 'lanky', 'wedge-faced lanky']
         height_types = ['teacup', 'tiny', 'small', 'below average', 'average', 'above average', 'large', 'massive', 'giant', 'goliath']
-
+        height_label_ranges = self.odds["height_label_ranges"]
+        
         if self.body_label in body_types:
             self.VerifyBody(body_types)
         else:
@@ -1487,66 +1482,38 @@ class Genotype:
         if self.shoulder_height > 0:
             self.VerifyHeight()
         index = next((n for n in range(10) if self.height_value <= self.height_indexes[n]), "goliath")
-        self.height_label = height_types[index]
+        label = height_types[index]
 
-        if self.shoulder_height > 0:
-            return
+        if self.shoulder_height <= 0:
+            if index == 0:
+                value = self.height_value
+            else:
+                value = self.height_value - self.height_indexes[index-1]-1
+            step = (height_label_ranges[label][1]-height_label_ranges[label][0]) / self.height_ranges[index]
+            self.shoulder_height = height_label_ranges[label][0] + value * step + (random() * step)
+            
+            if self.munch[0] == 'Mk':
+                self.shoulder_height /= 1.5
 
-        if index == 0:
-            self.shoulder_height = 5.00
-        elif index == 1:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (6-5.01) / self.height_ranges[index]
-            self.shoulder_height = 5.01 + value * step + (random() * step)
-        elif index == 2:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (7.5-6.01) / self.height_ranges[index]
-            self.shoulder_height = 6.01 + value * step + (random() * step)
-        elif index == 3:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (8.99-7.51) / self.height_ranges[index]
-            self.shoulder_height = 7.51 + value * step + (random() * step)
-        elif index == 4:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (11-9) / self.height_ranges[index]
-            self.shoulder_height = 9 + value * step + (random() * step)
-        elif index == 5:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (12.49-11.01) / self.height_ranges[index]
-            self.shoulder_height = 11.01 + value * step + (random() * step)
-        elif index == 6:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (13.49-12.50) / self.height_ranges[index]
-            self.shoulder_height = 12.50 + value * step + (random() * step)
-        elif index == 7:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (14.49-13.50) / self.height_ranges[index]
-            self.shoulder_height = 13.50 + value * step + (random() * step)
-        elif index == 8:
-            value = self.height_value - self.height_indexes[index-1]-1
-            step = (14.99-14.50) / self.height_ranges[index]
-            self.shoulder_height = 14.50 + value * step + (random() * step)
-        elif index == 9:
-            self.shoulder_height = 15.00
-        
-        if 'Y' in self.sexgene:
-            self.shoulder_height *= 1.075
-        elif len(self.sexgene) == 1:
-            self.shoulder_height *= 0.9
-        if self.munch[0] == 'Mk':
-            self.shoulder_height /= 1.5
+            weights = [1, 5, 12, 5, 3] if index > 5 else [1, 1, 12, 4, 4]
+            self.growth_pattern = choices(["runt", "slow", "average", "big-kitten", "small-kitten"], weights)[0]
+            index = next((n for n in range(10) if self.height_value <= self.height_indexes[n]))
 
-        weights = [1, 5, 12, 5, 3] if height_types.index(self.height_label) > 5 else [1, 1, 12, 4, 4]
-        self.growth_pattern = choices(["runt", "slow", "average", "big-kitten", "small-kitten"], weights)[0]
-        index = next((n for n in range(10) if self.height_value <= self.height_indexes[n]))
-        self.height_label = height_types[index]
-
-        if self.growth_pattern == "runt": # I'm probably gonna change this soon
-            self.shoulder_height *= 0.85
+        if self.height_multiplier == 0:
+            self.height_multiplier = 1
+            if 'Y' in self.sexgene:
+                self.height_multiplier *= 1.075
+                self.shoulder_height /= 1.075
+            elif len(self.sexgene) == 1:
+                self.height_multiplier *= 0.9
+                self.shoulder_height /= 0.9
+            if self.growth_pattern == "runt":
+                self.height_multiplier *= 0.85
+                self.shoulder_height /= 0.85   
         self.shoulder_height = round(self.shoulder_height, 2)
     
     def GeneSort(self):
-        for gene in ["furLength", "dilute", 'silver', 'ticked',
+        for gene in ["furLength", "eumelanin", "dilute", "agouti", 'silver', 'ticked',
                      'wirehair', 'laperm', 'cornish', 'urals', 'tenn', 'fleece', 'ruhr', 'lykoi',
                      'pinkdilute', 'dilutemd', 'karp', 'bleach', 'ghosting', 'satin', 'glitter',
                      'curl', 'fold', "fourear", 'kab', 'toybob', 'jbob', 'kub', 'ring', 'munch', 'poly']:
@@ -1554,90 +1521,14 @@ class Genotype:
         for gene in self.april_fools.keys():
             self.april_fools[gene].sort()
 
-        if self.eumelanin[0] == "bl":
-            self.eumelanin[0] = self.eumelanin[1]
-            self.eumelanin[1] = "bl"
-        elif self.eumelanin[0] == "b" and self.eumelanin[1] == "B":
-            self.eumelanin[0] = "B"
-            self.eumelanin[1] = "b"
-
         self.sexgene.sort(key=lambda s: (s.lower(), s))
 
-        if self.white[0] == "wsal":
-            self.white[0] = self.white[1]
-            self.white[1] = "wsal"
-        elif self.white[0] == "wg" and self.white[1] != "wsal":
-            self.white[0] = self.white[1]
-            self.white[1] = "wg"
-        elif self.white[0] == "w" and self.white[1] not in ["wsal", "wg"]:
-            self.white[0] = self.white[1]
-            self.white[1] = "w"
-        elif self.white[0] == "wt" and self.white[1] not in ["wsal", "wg", "w"]:
-            self.white[0] = self.white[1]
-            self.white[1] = "wt"
-        elif self.white[1] == "W":
-            self.white[1] = self.white[0]
-            self.white[0] = "W"
-
-        if self.pointgene[0] == "c":
-            self.pointgene[0] = self.pointgene[1]
-            self.pointgene[1] = "c"
-        elif self.pointgene[0] == "cm" and self.pointgene[1] != "c":
-            self.pointgene[0] = self.pointgene[1]
-            self.pointgene[1] = "cm"
-        elif self.pointgene[0] == "cs" and self.pointgene[1] not in ["c", "cm"]:
-            self.pointgene[0] = self.pointgene[1]
-            self.pointgene[1] = "cs"
-        elif self.pointgene[1] == "C":
-            self.pointgene[1] = self.pointgene[0]
-            self.pointgene[0] = "C"
-
-        if self.agouti[0] == "a":
-            self.agouti[0] = self.agouti[1]
-            self.agouti[1] = "a"
-        elif self.agouti[0] == "Apb" and self.agouti[1] != "a":
-            self.agouti[0] = self.agouti[1]
-            self.agouti[1] = "Apb"
-
-        if self.mack[0] == "mc":
-            self.mack[0] = self.mack[1]
-            self.mack[1] = "mc"
-        elif self.mack[0] == "mcs" and self.mack[1] != "mc":
-            self.mack[0] = self.mack[1]
-            self.mack[1] = "mcs"
-
-        if self.sedesp[0] == "re":
-            self.sedesp[0] = self.sedesp[1]
-            self.sedesp[1] = "re"
-        elif self.sedesp[0] == "hr" and self.sedesp[1] != "re":
-            self.sedesp[0] = self.sedesp[1]
-            self.sedesp[1] = "hr"
-        elif self.sedesp[1] == "Se":
-            self.sedesp[1] = self.sedesp[0]
-            self.sedesp[0] = "Se"
-
-        if self.ext[0] == "ec":
-            self.ext[0] = self.ext[1]
-            self.ext[1] = "ec"
-        elif self.ext[0] == "ea" and self.ext[1] != "ec":
-            self.ext[0] = self.ext[1]
-            self.ext[1] = "ea"
-        elif self.ext[1] == "Eg":
-            self.ext[1] = self.ext[0]
-            self.ext[0] = "Eg"
-        elif self.ext[1] == "E" and self.ext[0] != "Eg":
-            self.ext[1] = self.ext[0]
-            self.ext[0] = "E"
-
-        if self.corin[0] == "fg":
-            self.corin[0] = self.corin[1]
-            self.corin[1] = "fg"
-        elif self.corin[0] == "sh" and self.corin[1] != "fg":
-            self.corin[0] = self.corin[1]
-            self.corin[1] = "sh"
-        elif self.corin[0] == "sg" and self.corin[1] not in ["sh", "fg"]:
-            self.corin[0] = self.corin[1]
-            self.corin[1] = "sg"
+        self.white = sorted(self.white, key=lambda x: ["W", "ws", "wt", "w", "wg", "wsal"].index(x))
+        self.pointgene = sorted(self.pointgene, key=lambda x: ["C", "cb", "cs", "cm", "c"].index(x))
+        self.mack = sorted(self.mack, key=lambda x: ["Mc", "mcs", "mc"].index(x))
+        self.sedesp = sorted(self.sedesp, key=lambda x: ["Se", "Hr", "hr", "re"].index(x))
+        self.ext = sorted(self.ext, key=lambda x: ["Eg", "E", "er", "ea", "ec"].index(x))
+        self.corin = sorted(self.corin, key=lambda x: ["N", "sg", "sh", "fg"].index(x))
 
         if self.manx[1] == "M":
             self.manx[1] = self.manx[0]

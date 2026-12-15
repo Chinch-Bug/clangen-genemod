@@ -1128,7 +1128,7 @@ dev_tools = false
   silver = 20
   solid = 2
   charcoal = 150
-  atypical_mackerel = 0
+  atypical_mackerel = 120
   blotched = 3
   ticked = 10
 
@@ -1193,6 +1193,18 @@ dev_tools = false
   tickmod_kittypet = ["2", "1", "1", "1", "0", "0", "0", "0", "0"]
   bengal_kittypet = ["2", "1", "1", "1", "0", "0", "0", "0", "0"]
   sokoke_kittypet = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8]
+
+  [genetics_config.height_label_ranges]
+    teacup = [5, 5]
+    tiny = [5.01, 6]
+    small = [6.01, 7.5]
+    "below average" = [7.51, 8.99]
+    average = [9, 11]
+    "above average" = [11.01, 12.49]
+    large = [12.5, 13.49]
+    massive = [13.5, 14.49]
+    giant = [14.5, 14.99]
+    goliath = [15, 15]
 
 [april_fools_genes]
   green = 25

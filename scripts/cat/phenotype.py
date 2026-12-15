@@ -612,21 +612,21 @@ class Phenotype(Genotype):
         elif self.mack == ["mcs", "mc"] and self.swirled:
             if (self.bengtype == "normal markings"):
                 if (self.spotsum < 3):
-                    all_patterns = ['mackerel', 'normal barring']
+                    all_patterns = ['atypical mackerel', 'normal barring']
                 elif (self.spotsum < 6):
-                    all_patterns = ['broken mackerel', 'normal barring']
+                    all_patterns = ['atypical broken mackerel', 'normal barring']
                 else:
                     all_patterns = ['spotted', 'normal barring']
             elif (self.bengtype == "mild bengal"):
                 if (self.spotsum < 3):
-                    all_patterns = ['braided', 'normal barring']
+                    all_patterns = ['atypical braided', 'normal barring']
                 elif (self.spotsum < 6):
                     all_patterns = ['broken braided', 'normal barring']
                 else:
                     all_patterns = ['partial rosetted', 'normal barring']
             else:
                 if (self.spotsum < 3):
-                    all_patterns = ['braided', 'normal barring']
+                    all_patterns = ['atypical braided', 'normal barring']
                 elif (self.spotsum < 6):
                     all_patterns = ['broken braided', 'normal barring']
                 else:

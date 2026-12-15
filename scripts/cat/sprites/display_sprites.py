@@ -1924,6 +1924,7 @@ def update_mask(cat):
 
 
 def calculate_size(cat):
+    height = cat.phenotype.shoulder_height * cat.phenotype.height_multiplier
     if cat.age in [CatAge.NEWBORN, CatAge.KITTEN]:
         size = "average"
         if cat.phenotype.growth_pattern == "big-kitten":
@@ -1934,13 +1935,13 @@ def calculate_size(cat):
             size = "runt"
         return size
     elif (cat.age == CatAge.ADOLESCENT or (cat.moons < 24 and cat.phenotype.growth_pattern == "slow")):
-        start_point = cat.phenotype.shoulder_height * 0.66 if cat.phenotype.growth_pattern == "slow" else cat.phenotype.shoulder_height * 0.75
+        start_point = height * (0.66 if cat.phenotype.growth_pattern == "slow" else 0.75)
         period = 18 if cat.phenotype.growth_pattern == "slow" else 6
         difference = 24-cat.moons if cat.phenotype.growth_pattern == "slow" else 12-cat.moons
         difference = max(0, difference)
-        step = (cat.phenotype.shoulder_height - start_point) / period
+        step = (height - start_point) / period
 
-        height = round(cat.phenotype.shoulder_height - (difference * step), 2)
+        height = round(height - (difference * step), 2)
         return height
 
-    return cat.phenotype.shoulder_height
+    return round(height, 2)
