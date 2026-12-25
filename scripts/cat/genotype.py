@@ -1069,7 +1069,7 @@ class Genotype:
         
 
         while not self.sexgene[0] or (gender == "masc" and self.sex != "tom") or (gender == "fem" and self.sex != "molly"):
-            if special != 'masc' and self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
+            if gender != 'masc' and self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
                 self.sexgene = [choice(mum)]
                 self.sex = "molly"
             elif self.odds['XXX/XXY'] > 0 and randint(1, self.odds['XXX/XXY']) == 1 and (len(mum) > 1 or len(pap) > 1):
