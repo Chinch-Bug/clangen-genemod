@@ -359,7 +359,7 @@ class Phenotype(Genotype):
                     self.tabby = 'broken '
                 self.tabby += 'mackerel'
             
-            if (self.ticked[0] != 'ta' or self.wideband > 14) and self.mack == ["mcs", "mc"] and self.swirled:
+            if self.ticked[0] == 'ta' and self.wideband < 15 and self.mack == ["mcs", "mc"] and self.swirled:
                 self.tabby = "swirled " + self.tabby
             
             if(self.tabby != "" and (self.bengsum > 3 or self.sokoke > 5)):

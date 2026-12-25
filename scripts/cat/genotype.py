@@ -241,14 +241,11 @@ class Genotype:
             self.refraction = jsonstring["refraction"]
             self.pigmentation = jsonstring["pigmentation"]
 
-        self.lefteye = jsonstring["lefteye"]
-        self.righteye = jsonstring["righteye"]
         self.lefteyetype = jsonstring["lefteyetype"]
         self.righteyetype = jsonstring["righteyetype"]
         
         self.extraeye = jsonstring["extraeye"]
         self.extraeyetype = jsonstring["extraeyetype"]
-        self.extraeyecolour = jsonstring["extraeyecolour"]
 
         self.breeds = json.loads(jsonstring.get("breeds", "{}")) if isinstance(jsonstring.get("breeds", "{}"), str) else jsonstring.get("breeds", {})
         self.somatic = json.loads(jsonstring.get("somatic", "{}")) if isinstance(jsonstring.get("somatic", "{}"), str) else jsonstring.get("somatic", {})
@@ -350,17 +347,14 @@ class Genotype:
             "sokoke" : self.sokoke,
             "spotted" : self.spotted,
             "tickgenes" : self.tickgenes,
+            
             "refraction" :self.refraction,
             "pigmentation" : self.pigmentation,
-            
-            "lefteye" : self.lefteye,
-            "righteye" : self.righteye,
             "lefteyetype" :self.lefteyetype,
             "righteyetype" : self.righteyetype,
             
             "extraeye" : self.extraeye,
             "extraeyetype" :self.extraeyetype,
-            "extraeyecolour" : self.extraeyecolour,
 
             "body_type" : self.body_value,
             "body_type_label" : self.body_label,
@@ -431,7 +425,7 @@ class Genotype:
         
         # RED GENE
 
-        if self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
+        if special != 'masc' and self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
             self.sexgene = [""]
         elif self.odds['XXX/XXY'] > 0 and randint(1, self.odds['XXX/XXY']) == 1:
             self.sexgene = ["", "", ""]
@@ -709,7 +703,7 @@ class Genotype:
         self.GeneSort()
         self.PolyEval()
 
-        if randint(1, self.odds['somatic_mutation']) > 0 and randint(1, self.odds['somatic_mutation']) == 1:
+        if self.odds['somatic_mutation'] > 0 and randint(1, self.odds['somatic_mutation']) == 1:
             self.GenerateSomatic()
 
         self.EyeColourFinder()
@@ -909,7 +903,7 @@ class Genotype:
 
         self.PolyEval()
 
-        if randint(1, self.odds['somatic_mutation']) == 1:
+        if self.odds['somatic_mutation'] > 0 and randint(1, self.odds['somatic_mutation']) == 1:
             self.GenerateSomatic()
 
         self.EyeColourFinder()
@@ -1075,7 +1069,7 @@ class Genotype:
         
 
         while not self.sexgene[0] or (gender == "masc" and self.sex != "tom") or (gender == "fem" and self.sex != "molly"):
-            if self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
+            if special != 'masc' and self.odds['X monosomy'] > 0 and randint(1, self.odds['X monosomy']) == 1:
                 self.sexgene = [choice(mum)]
                 self.sex = "molly"
             elif self.odds['XXX/XXY'] > 0 and randint(1, self.odds['XXX/XXY']) == 1 and (len(mum) > 1 or len(pap) > 1):
@@ -1154,9 +1148,9 @@ class Genotype:
         if self.odds["swirled"] <= 0:
             pass
         elif (par1.swirled and par2.swirled):
-            self.swirled = random() < self.odds["swirled"]+math.ceil((1-self.odds["swirled"])/2)
+            self.swirled = random() < self.odds["swirled"]+((1-self.odds["swirled"])/2)
         elif (par1.swirled or par2.swirled):
-            self.swirled = random() < self.odds["swirled"]+math.ceil((1-self.odds["swirled"])/4)
+            self.swirled = random() < self.odds["swirled"]+((1-self.odds["swirled"])/4)
         else:
             self.swirled = random() < self.odds["swirled"]
 
@@ -1476,12 +1470,12 @@ class Genotype:
         if self.body_label in body_types:
             self.VerifyBody(body_types)
         else:
-            index = next((n for n in range(7) if self.body_value <= self.body_indexes[n]), "wedge-faced lanky")
+            index = next((n for n in range(7) if self.body_value <= self.body_indexes[n]), len(body_types)-1)
             self.body_label = body_types[index]
 
         if self.shoulder_height > 0:
             self.VerifyHeight()
-        index = next((n for n in range(10) if self.height_value <= self.height_indexes[n]), "goliath")
+        index = next((n for n in range(10) if self.height_value <= self.height_indexes[n]), len(height_types)-1)
         label = height_types[index]
 
         if self.shoulder_height <= 0:

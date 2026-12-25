@@ -167,7 +167,7 @@ def gain_permanent_condition(
         name=name,
         severity=condition["severity"],
         is_congenital=is_congenital,
-        removed_on_death=condition.get("removed_on_death", True),
+        removed_on_death=condition.get("removed_on_death", False),
         moons_until_discovery=set_moons_until
         if set_moons_until is not None
         else _find_moons_until(

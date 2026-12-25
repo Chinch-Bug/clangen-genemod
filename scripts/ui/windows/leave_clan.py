@@ -94,14 +94,14 @@ class LeaveClanWindow(GameWindow):
             if other_clan.group_ID == self.the_cat.status.group_ID:
                 continue
             self.checkboxes[other_clan] = UICheckbox(
-                position=(-50, 10),
+                position=(-50, 5),
                 manager=MANAGER,
                 container=self,
                 anchors={"top_target": prev_element, "centerx": "centerx"},
             )
             self.checkboxes[f"{other_clan}_text"] = pygame_gui.elements.UITextBox(
                 f"{other_clan.name}",
-                ui_scale(pygame.Rect((0, 10), (150, -1))),
+                ui_scale(pygame.Rect((0, 5), (150, -1))),
                 object_id="#text_box_30_horizleft_spacing_95",
                 manager=MANAGER,
                 container=self,

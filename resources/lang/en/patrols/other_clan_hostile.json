@@ -3790,25 +3790,6 @@
                     "{PRONOUN/p_l/subject/CAP} {VERB/p_l/pad/pads} over to the border and {VERB/p_l/hesitate/hesitates} only momentarily before crossing. {PRONOUN/p_l/subject/CAP} quickly {VERB/p_l/gather/gathers} some of the berries, making sure to leave plenty for o_c_n's medicine cat if they need some too."
                 ],
                 "exp_gained": 20,
-                "reputation_changes": {
-                    "other_clan": 2
-                },
-                "supply": [
-                    {
-                        "type": "raspberry",
-                        "adjust": "increase_medium"
-                    }
-                ]
-            },
-            {
-                "frequency": 1,
-                "strings": [
-                    "{PRONOUN/p_l/subject/CAP} {VERB/p_l/pad/pads} to the border and {VERB/p_l/pause/pauses} for a heartbeat to scent the air. o_c_n's scent is very strong, but there's something else... o_c_n's medicine cat appears at that moment. They're walking towards the raspberries when they spot p_l and curl their lip. They snarl that they're not willing to share with an enemy Clan. p_l takes the hint and leaves."
-                ],
-                "exp_gained": 20,
-                "reputation_changes": {
-                    "other_clan": 2
-                },
                 "supply": [
                     {
                         "type": "raspberry",
@@ -3823,7 +3804,7 @@
                 ],
                 "exp_gained": 20,
                 "reputation_changes": {
-                    "other_clan": 2
+                    "other_clan": 1
                 },
                 "supply": [
                     {
@@ -3834,6 +3815,16 @@
             }
         ],
         "fail_outcomes": [
+            {
+                "frequency": 1,
+                "strings": [
+                    "{PRONOUN/p_l/subject/CAP} {VERB/p_l/pad/pads} to the border and {VERB/p_l/pause/pauses} for a heartbeat to scent the air. o_c_n's scent is very strong, but there's something else... o_c_n's medicine cat appears at that moment. They're walking towards the raspberries when they spot p_l and curl their lip. They snarl that they're not willing to share with an enemy Clan. p_l takes the hint and leaves."
+                ],
+                "exp_gained": 20,
+                "reputation_changes": {
+                    "other_clan": -2
+                }
+            },
             {
                 "frequency": 4,
                 "strings": [

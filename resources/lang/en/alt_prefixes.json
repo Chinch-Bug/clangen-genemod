@@ -4673,11 +4673,11 @@
           "Pale", "Palmetto", "Parsnip", "Pawpaw", "Pea", "Pear", "Pebble", "Pelican", "Pennyroyal", "Penstemon", "Perch", "Periwinkle", "Persimmon", "Phlox", "Pig", "Pine", "Plantain", "Plover", "Pomegranate", "Poplar", "Poppy", "Potato", "Primrose", "Privet", "Puffball", "Pug", "Purslane", 
           "Quail", 
           "Rabbit", "Rain", "Raisin", "Rampion", "Raspberry", "Rat", "Rattlesnake", "Redbud", "Redhorse", "Rhatany", "Rhododendron", "Roach", "Rock", "Root", "Rose", "Rosemary", "Rowan", "Rudd", "Rustic", 
-          "Saddle", "Sage", "Salsify", "Sandpiper", "Sandspurry", "Santa", "Sarsaparille", "Sassafras", "Scabious", "Scarab", "Seablush", "Seal", "Senna", "Serviceberry", "Shadbush", "Sheep", "Shell", "Shieldbug", "Shiner", "Shrew", "Shrike", "Silkmoth", "Silktassel", "Silver", "Skink", "Skunkbush", "Skypilot", "Slug", "Slush", "Smilax", "Snail", "Snake", "Snapdragon", "Spadefoot", "Sparrow", "Speedwell", "Sphinx", "Spider", "Spindle", "Spruce", "Spurry", "Squill", "Stilt", "Stone", "Storm", "Strawberry", "Sturgeon", "Sugarplum", "Suillus", "Sumac", "Sumach", "Swan", "Sycamore", "Syringa", 
+          "Saddle", "Sage", "Salsify", "Sandpiper", "Sandspurry", "Sarsaparille", "Sassafras", "Scabious", "Scarab", "Seablush", "Seal", "Senna", "Serviceberry", "Shadbush", "Sheep", "Shell", "Shieldbug", "Shiner", "Shrew", "Shrike", "Silkmoth", "Silktassel", "Silver", "Skink", "Skunkbush", "Skypilot", "Slug", "Slush", "Smilax", "Snail", "Snake", "Snapdragon", "Spadefoot", "Sparrow", "Speedwell", "Sphinx", "Spider", "Spindle", "Spruce", "Spurry", "Squill", "Stilt", "Stone", "Storm", "Strawberry", "Sturgeon", "Sugarplum", "Suillus", "Sumac", "Sumach", "Swan", "Sycamore", "Syringa", 
           "Tamarisk", "Tassel", "Thistle", "Thorn", "Thrasher", "Thrift", "Toad", "Tortrix", "Towhee", "Trout", "Tupelo", "Twirler", 
           "Verbena", "Vervain", "Vetch", "Viburnum", "Vine", "Violet", "Vireo", 
           "Walnut", "Watergum", "Weevil", "Whiptail", "Willet", "William", "Willow", "Wisteria", "Woodruff", "Woollystar", "Worm", "Wort", 
-          "Yellowwood", "Yew", "Yucca"
+          "Yellowwood", "Yerba", "Yew", "Yucca"
         ],
         "mid_white": [
           "Acanthus", "Amanita", "Anemone", "Aspen", 
@@ -4696,10 +4696,11 @@
           "Oak", "Onion", "Owlet", 
           "Pale", "Palmetto", "Passionflower", "Pea", "Pennyroyal", "Penstemon", "Perch", "Phacelia", "Pig", "Pitcher", "Plantain", "Plover", "Poplar", "Puffball", "Pug", 
           "Rabbit", "Rain", "Rampion", "Redhorse", "Redshank", "Roach", "Rosemary", 
-          "Saddle", "Sage", "Salmon", "Sandpiper", "Sandspurry", "Santa", "Scabious", "Scorpionweed", "Seal", "Shank", "Shell", "Shiner", "Shrew", "Shrike", "Silver", "Skullcap", "Slush", "Snake", "Snapdragon", "Sphinx", "Spittlebug", "Spoonbill", "Spruce", "Spurry", "Squill", "Stilt", "Stinkhorn", "Stone", "Storm", "Suillus", "Swallow", "Swan", "Sycamore", 
+          "Saddle", "Sage", "Salmon", "Sandpiper", "Sandspurry", "Scabious", "Scorpionweed", "Seal", "Shank", "Shell", "Shiner", "Shrew", "Shrike", "Silver", "Skullcap", "Slush", "Snake", "Snapdragon", "Sphinx", "Spittlebug", "Spoonbill", "Spruce", "Spurry", "Squill", "Stilt", "Stinkhorn", "Stone", "Storm", "Suillus", "Swallow", "Swan", "Sycamore", 
           "Teasel", "Tern", "Thistle", "Thrasher", "Thrush", "Tit", "Titmouse", "Tortrix", "Trout", 
           "Vervain", "Vetch", "Vireo", 
-          "Warbler", "Willow", "Wolf", "Woodruff", "Wren"
+          "Warbler", "Willow", "Wolf", "Woodruff", "Wren", 
+          "Yerba"
         ],
         "high_white": [
           "Acanthus", "Amanita", "Anemone", "Aspen", 
@@ -4717,10 +4718,11 @@
           "Owlet", "Oyster", 
           "Pale", "Palmetto", "Pea", "Pennyroyal", "Penstemon", "Perch", "Phacelia", "Pig", "Pitcher", "Poplar", "Puffball", "Pug", 
           "Rabbit", "Rain", "Rampion", "Rattlesnake", "Rosemary", "Russula", 
-          "Salmon", "Santa", "Scorpionweed", "Seal", "Sedge", "Serviceberry", "Shadbush", "Sheep", "Shell", "Shiner", "Shrike", "Silver", "Skullcap", "Slug", "Slush", "Smelt", "Spittlebug", "Spoonbill", "Spruce", "Stinkhorn", "Stone", "Sturgeon", "Sugarplum", "Suillus", "Swallow", "Sycamore", 
+          "Salmon", "Scorpionweed", "Seal", "Sedge", "Serviceberry", "Shadbush", "Sheep", "Shell", "Shiner", "Shrike", "Silver", "Skullcap", "Slug", "Slush", "Smelt", "Spittlebug", "Spoonbill", "Spruce", "Stinkhorn", "Stone", "Sturgeon", "Sugarplum", "Suillus", "Swallow", "Sycamore", 
           "Thyme", "Tortrix", "Twirler", 
           "Violet", 
-          "Weevil", "Woodruff", "Woodwax", "Wren"
+          "Weevil", "Woodruff", "Woodwax", "Wren", 
+          "Yerba"
         ]
       },
       "tabby": {
@@ -4996,10 +4998,11 @@
           "Oak", "Onion", "Orchid", "Owlet", "Oyster", 
           "Paint", "Palafox", "Pale", "Palmetto", "Passionflower", "Pea", "Pebble", "Pennyroyal", "Penstemon", "Perch", "Phacelia", "Phlox", "Pig", "Pigeon", "Pine", "Pink", "Plover", "Pogonia", "Poplar", "Powan", "Primrose", "Puffball", 
           "Rabbit", "Rain", "Raisin", "Rampion", "Redshank", "Roach", "Rock", "Root", "Rosemary", "Rue", "Russula", "Rustic", 
-          "Saddle", "Santa", "Savory", "Saxifrage", "Scorpionweed", "Seal", "Sedge", "Shank", "Sheep", "Shell", "Shiner", "Shrew", "Shrike", "Silkmoth", "Silver", "Skullcap", "Skypilot", "Slug", "Slush", "Snail", "Snapdragon", "Snowberry", "Solitaire", "Sowbread", "Sphinx", "Spider", "Spinach", "Spittlebug", "Spoonbill", "Spruce", "Squill", "Statice", "Stinkhorn", "Stint", "Stock", "Stone", "Storm", "Sturgeon", "Suillus", "Swan", "Sycamore", 
+          "Saddle", "Savory", "Saxifrage", "Scorpionweed", "Seal", "Sedge", "Shank", "Sheep", "Shell", "Shiner", "Shrew", "Shrike", "Silkmoth", "Silver", "Skullcap", "Skypilot", "Slug", "Slush", "Snail", "Snapdragon", "Snowberry", "Solitaire", "Sowbread", "Sphinx", "Spider", "Spinach", "Spittlebug", "Spoonbill", "Spruce", "Squill", "Statice", "Stinkhorn", "Stint", "Stock", "Stone", "Storm", "Sturgeon", "Suillus", "Swan", "Sycamore", 
           "Teasel", "Thistle", "Thrasher", "Thyme", "Tickclover", "Tickseed", "Ticktrefoil", "Tit", "Tortrix", "Towhee", "Trout", 
           "Valerian", "Vervain", "Viburnum", "Vimba", "Violet", "Vireo", 
-          "Wainscot", "Walnut", "Warbler", "Whitefish", "Wigeon", "Willet", "William", "Woodruff", "Woodwax"
+          "Wainscot", "Walnut", "Warbler", "Whitefish", "Wigeon", "Willet", "William", "Woodruff", "Woodwax", 
+          "Yerba"
         ]
       }
     },
@@ -8068,11 +8071,11 @@
       "Palafox", "Pansy", "Parnassus", "Parsley", "Parsnip", "Pasque", "Passion", "Pawpaw", "Pea", "Peach", "Pear", "Pelican", "Pellitory", "Pennyroyal", "Penstemon", "Peony", "Periwinkle", "Phacelia", "Phlox", "Pig", "Pigeon", "Pincushion", "Pine", "Pink", "Pitcher", "Plantain", "Plum", "Plume", "Popcornflower", "Poplar", "Poppy", "Primrose", "Privet", "Ptarmigan", "Puccoon", "Puffball", "Pug", 
       "Quaker", 
       "Rabbit", "Radish", "Ragweed", "Raspberry", "Reed", "Reedgrass", "Rhododendron", "Rhubarb", "Rime", "Roach", "Rose", "Rosinweed", "Rowan", "Rue", "Ruff", "Rush", "Russula", "Rustic", 
-      "Saddle", "Saffron", "Sage", "Sagebrush", "Salad", "Salsify", "Sandmat", "Sandwort", "Sanicle", "Santa", "Satyr", "Savory", "Saxifrage", "Scabious", "Scarab", "Scorpionfly", "Seablush", "Seal", "Sedge", "Shad", "Shadbush", "Sheep", "Shell", "Shiner", "Silktassel", "Silverside", "Skullcap", "Sleet", "Sloe", "Slug", "Slush", "Smelt", "Snail", "Snakeroot", "Snapdragon", "Snow", "Snowberry", "Snowflake", "Sowbread", "Speedwell", "Sphinx", "Spider", "Spiderling", "Spineflower", "Spire", "Spittlebug", "Spoonbill", "Spurge", "Spurry", "Squill", "Squinancywort", "Statice", "Stinkhorn", "Stitchwort", "Stoat", "Stock", "Stonecrop", "Stork", "Strawberry", "Suillus", "Sulphur", "Sumac", "Swan", "Sweetspire", "Sycamore", 
+      "Saddle", "Saffron", "Sage", "Sagebrush", "Salad", "Salsify", "Sandmat", "Sandwort", "Sanicle", "Satyr", "Savory", "Saxifrage", "Scabious", "Scarab", "Scorpionfly", "Seablush", "Seal", "Sedge", "Shad", "Shadbush", "Sheep", "Shell", "Shiner", "Silktassel", "Silverside", "Skullcap", "Sleet", "Sloe", "Slug", "Slush", "Smelt", "Snail", "Snakeroot", "Snapdragon", "Snow", "Snowberry", "Snowflake", "Sowbread", "Speedwell", "Sphinx", "Spider", "Spiderling", "Spineflower", "Spire", "Spittlebug", "Spoonbill", "Spurge", "Spurry", "Squill", "Squinancywort", "Statice", "Stinkhorn", "Stitchwort", "Stoat", "Stock", "Stonecrop", "Stork", "Strawberry", "Suillus", "Sulphur", "Sumac", "Swan", "Sweetspire", "Sycamore", 
       "Tamarillo", "Tamarisk", "Tansy", "Tarweed", "Tassel", "Tea", "Teasel", "Termite", "Thimbleberry", "Thistle", "Thorn", "Thrift", "Thyme", "Tick", "Tiger", "Tortrix", "Trefoil", "Trillium", "Tulip", "Tumbleweed", "Turkey", "Tussock", "Twayblade", "Twirler", 
       "Valerian", "Vendace", "Verbena", "Vervain", "Vetch", "Viburnum", "Vimba", "Vine", "Violet", 
       "Wainscot", "Wakerobin", "Walnut", "Weasel", "Weaver", "Wheat", "White", "Whitefish", "Willow", "Wintergreen", "Wolf", "Woodlouse", "Woodruff", "Woodwax", "Woolly", "Worm", "Wormwood", "Wort", 
-      "Yampah", "Yarrow", "Yellowwood", "Yucca", 
+      "Yampah", "Yarrow", "Yellowwood", "Yerba", "Yucca", 
       "Zinnia"
     ],
     "shaded": [
@@ -8557,10 +8560,11 @@
         "Oleander", "Olive", "Onion", "Orache", "Orchid", 
         "Paint", "Pansy", "Parsley", "Pasque", "Pea", "Pennyroyal", "Penstemon", "Peony", "Phlox", "Pickerelweed", "Pincushionplant", "Pine", "Pink", "Plantain", "Plum", "Poppy", "Potato", "Primrose", "Purslane", 
         "Radish", "Rampion", "Raspberry", "Redbud", "Redmaids", "Reed", "Restharrow", "Rhatany", "Rhododendron", "Rhubarb", "Rose", "Rosemary", "Rue", 
-        "Saffron", "Sage", "Salsify", "Saltbush", "Sandspurry", "Sanicle", "Santa", "Scabiosa", "Seablush", "Silktassel", "Skimmer", "Skink", "Skunkbush", "Snapdragon", "Snowberry", "Sowbread", "Speedwell", "Spiderling", "Spinach", "Spineflower", "Spruce", "Spurry", "Statice", "Sumac", "Sumach", 
+        "Saffron", "Sage", "Salsify", "Saltbush", "Sandspurry", "Sanicle", "Scabiosa", "Seablush", "Silktassel", "Skimmer", "Skink", "Skunkbush", "Snapdragon", "Snowberry", "Sowbread", "Speedwell", "Spiderling", "Spinach", "Spineflower", "Spruce", "Spurry", "Statice", "Sumac", "Sumach", 
         "Tamarisk", "Tarweed", "Tassel", "Thistle", "Thorn", "Thrift", "Tickclover", "Tickseed", "Ticktrefoil", "Toadshade", "Trillium", 
         "Verbena", "Vervain", "Vetch", "Vine", "Violet", 
-        "Wheat", "William", "Wort"
+        "Wheat", "William", "Wort", 
+        "Yerba"
       ],
       "mid_white": [
         "Acanthus", "Aster", 
@@ -8579,10 +8583,11 @@
         "Onion", "Orchid", 
         "Pea", "Pennyroyal", "Penstemon", "Peony", "Phacelia", "Pink", "Pitcher", "Plantain", 
         "Rampion", "Redbud", "Rosemary", "Rue", 
-        "Saffron", "Sage", "Santa", "Savory", "Saxifrage", "Scorpionweed", "Snapdragon", "Snowberry", "Sowbread", "Stock", 
+        "Saffron", "Sage", "Savory", "Saxifrage", "Scorpionweed", "Snapdragon", "Snowberry", "Sowbread", "Stock", 
         "Thistle", 
         "Vervain", 
-        "Wheat"
+        "Wheat", 
+        "Yerba"
       ],
       "high_white": [
         "Acanthus", "Aster", 
@@ -8598,10 +8603,10 @@
         "Orchid", 
         "Paint", "Palafox", "Pansy", "Pea", "Pennyroyal", "Penstemon", "Phacelia", "Pine", "Pink", "Pitcher", "Plantain", "Pogonia", 
         "Rampion", "Rosemary", "Rue", "Russula", 
-        "Saffron", "Santa", "Savory", "Scorpionweed", "Skullcap", "Snapdragon", "Sowbread", "Speedwell", "Spider", "Spinach", "Stock", 
+        "Saffron", "Savory", "Scorpionweed", "Skullcap", "Snapdragon", "Sowbread", "Speedwell", "Spider", "Spinach", "Stock", 
         "Valerian", "Violet", 
         "Wisteria", "Wort", 
-        "Yucca"
+        "Yerba", "Yucca"
       ]
     },
     "point": {
@@ -8623,10 +8628,11 @@
         "Onion", "Orchid", 
         "Paint", "Palafox", "Pea", "Pennyroyal", "Penstemon", "Phacelia", "Phlox", "Pine", "Pink", "Plantain", "Pogonia", "Primrose", 
         "Rampion", "Redbud", "Rosemary", "Rue", "Russula", 
-        "Santa", "Savory", "Saxifrage", "Scorpionweed", "Skullcap", "Snapdragon", "Snowberry", "Sowbread", "Speedwell", "Spider", "Spinach", "Statice", "Stock", 
+        "Savory", "Saxifrage", "Scorpionweed", "Skullcap", "Snapdragon", "Snowberry", "Sowbread", "Speedwell", "Spider", "Spinach", "Statice", "Stock", 
         "Thistle", "Tickclover", "Tickseed", "Ticktrefoil", 
         "Valerian", "Vervain", "Violet", 
-        "William", "Wisteria", "Wort"
+        "William", "Wisteria", "Wort",
+        "Yerba"
       ]
     }
   }

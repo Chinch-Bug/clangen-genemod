@@ -496,8 +496,9 @@ class Pelt:
                         pawtype = choice(['same', 'mixed'])
 
                         for i in range(nropaws):
-                            if pawtype == 'same':
+                            if pawtype == "same":
                                 pawtype = choice([' toes', ' mitten', ' mitten', ' mitten', ' low sock'])
+                            if pawtype != 'mixed':
                                 white_pattern.append(order[i] + pawtype)
                             else:
                                 white_pattern.append(order[i] + choice([' toes', ' mitten', ' mitten', ' low sock']))
@@ -540,6 +541,7 @@ class Pelt:
                         for i in range(nropaws):
                             if pawtype == 'same':
                                 pawtype = choice([' mitten', ' low sock', ' low sock', ' high sock'])
+                            if pawtype != 'mixed':
                                 white_pattern.append(order[i] + pawtype)
                             else:
                                 white_pattern.append(order[i] + choice([' mitten', ' low sock', ' high sock']))
@@ -588,6 +590,7 @@ class Pelt:
                         for i in range(nropaws):
                             if pawtype == 'same':
                                 pawtype = choice([' high sock', ' bicolour1', ' bicolour1', ' bicolour2'])
+                            if pawtype != 'mixed':
                                 white_pattern.append(order[i] + pawtype)
                             else:
                                 white_pattern.append(order[i] + choice([' high sock', ' bicolour1', ' bicolour1', ' bicolour2']))
@@ -596,7 +599,6 @@ class Pelt:
                             nropaws = choice([4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1])
                             order = ['right front', 'left front', 'right back', 'left back']
                             shuffle(order)
-                            pawtype = choice(['same', 'mixed'])
                             for i in range(nropaws):
                                 white_pattern.append("break/" + order[i] + choice([' toes', ' mitten', ' mitten']))
 
@@ -647,6 +649,7 @@ class Pelt:
                         for i in range(nropaws):
                             if pawtype == 'same':
                                 pawtype = choice([' bicolour1', ' bicolour2', ' bicolour2'])
+                            if pawtype != 'mixed':
                                 white_pattern.append(order[i] + pawtype)
                             else:
                                 white_pattern.append(order[i] + choice([' bicolour1', ' bicolour2', ' bicolour2']))

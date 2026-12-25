@@ -53,6 +53,7 @@
         "gender0": "nonbinary",
         "gender1": "masculine",
         "gender2": "feminine",
+        "gender3": "agender",
         "pronoun_confirm": "Pronoun saved and added to presets!",
         "pronoun_test_set": "Test Set",
         "change_clan": "Change Clan",
