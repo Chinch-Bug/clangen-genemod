@@ -872,7 +872,7 @@ class QueenAdviceScreen(Screens):
                 f"screens.queen.output_{'decrease' if discourage else 'increase'}",
                 name=cat.name,
             )
-        elif failed:
+        elif not failed:
             if discourage:
                 output += i18n.t("screens.queen.discourage_failed")
             else:
