@@ -146,13 +146,11 @@ class SpriteInspectScreen(Screens):
 
                 self.make_cat_image()
                 self.update_checkboxes()
-                self.checkboxes["show_as_healthy"].toggle()
             elif event.ui_element == self.checkboxes["hide_white"]:
                 self.hide_white = not self.hide_white
 
                 self.make_cat_image()
                 self.update_checkboxes()
-                self.checkboxes["hide_white"].toggle()
             elif event.ui_element == self.cat_elements["favourite_button"]:
                 self.the_cat.favourite += 1
                 if self.the_cat.favourite > 6:
@@ -430,7 +428,7 @@ class SpriteInspectScreen(Screens):
             manager=MANAGER,
             check=self.hide_white,
         )
-        if (self.the_cat.phenotype.white_pattern == "No" and self.the_cat.phenotype.white[0] == "w") and (not self.the_cat.chimerapheno or self.the_cat.chimerapheno.white_pattern == "No" and self.the_cat.chimerapheno.white[0] == "w"):
+        if (self.the_cat.phenotype.white_pattern == "No" and self.the_cat.phenotype.white[0] == "w" and self.the_cat.phenotype.pointgene[0] != "c") and (not self.the_cat.chimerapheno or self.the_cat.chimerapheno.white_pattern == "No" and self.the_cat.chimerapheno.white[0] == "w" and self.the_cat.chimerapheno.pointgene[0] != "c"):
             self.checkboxes["hide_white"].disable()
 
     def make_cat_image(self):

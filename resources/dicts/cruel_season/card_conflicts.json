@@ -6,7 +6,7 @@
     "litters": ["underpopulated", "mouths_to_feed"],
     "overpopulation": ["kit_season", "newleaf_kits", "greenleaf_kits", "leaffall_kits", "leafbare_kits"],
     "modded_kits": [ "easy_pickings", "mouths_to_feed" ],
-    "genetics": [ "wildtype_cats", "realistic_genotypes", "all_purebreds" ],
+    "genetics": [ "wildtype_cats", "realistic_genotypes", "all_purebreds", "crazy_genotypes" ],
     "illness_chance": [ "radioactive", "miasma" ],
     "no_mates": ["heartless", "mate_breakup"],
     "leader_life_count": ["weak_stars", "forsaken"]

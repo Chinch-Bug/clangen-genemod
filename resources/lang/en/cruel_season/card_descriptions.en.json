@@ -6,6 +6,7 @@
     "no_genos": "The genotype information of cats will be hidden from the player after Clan creation.",
     "wildtype_cats": "All cats will be completely wildtype - shorthaired black mackerel or spotted tabbies.",
     "realistic_genotypes": "Rare alleles will be much rarer or entirely absent.",
+    "crazy_genotypes": "Rare alleles are much more common.",
     "all_purebreds": "All cats will be purebred.",
     "newleaf_kits": "Cats will only be able to have kittens in Newleaf.",
     "greenleaf_kits": "Cats will only be able to have kittens in Greenleaf.",
