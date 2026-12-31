@@ -616,7 +616,7 @@ class Phenotype(Genotype):
                 elif (self.spotsum < 6):
                     all_patterns = ['atypical broken mackerel', 'normal barring']
                 else:
-                    all_patterns = ['spotted', 'normal barring']
+                    all_patterns = ['atypical spotted', 'normal barring']
             elif (self.bengtype == "mild bengal"):
                 if (self.spotsum < 3):
                     all_patterns = ['atypical braided', 'normal barring']

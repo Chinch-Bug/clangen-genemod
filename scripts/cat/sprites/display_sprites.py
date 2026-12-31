@@ -146,6 +146,8 @@ def generate_sprite(
         if(cat.chimerapheno):
             geno = deepcopy(cat.chimerapheno)
             if hide_white:
+                if geno.pointgene[0] == "c":
+                    geno.pointgene[0] = "C"
                 geno.white = ["w", "w"]
                 geno.white_pattern = "No"
                 geno.PhenotypeOutput()
@@ -466,6 +468,8 @@ def generate_sprite(
     try:
         geno = deepcopy(cat.phenotype)
         if hide_white:
+            if geno.pointgene[0] == "c":
+                geno.pointgene[0] = "C"
             geno.white = ["w", "w"]
             geno.white_pattern = "No"
             geno.PhenotypeOutput()

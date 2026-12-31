@@ -2490,7 +2490,7 @@ class Cat:
                 "tint": self.pelt.tint,
                 "white_patches_tint": self.pelt.white_patches_tint,
                 "skill_dict": self.skills.get_skill_dict(),
-                "scars": self.pelt.scars or [],
+                "scars": list(set(self.pelt.scars)) or [],
                 "accessory": self.pelt.accessory,
                 "experience": self.experience,
                 "current_apprentice": list(self.apprentice),

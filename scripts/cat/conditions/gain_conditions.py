@@ -135,6 +135,8 @@ def gain_permanent_condition(
         return
     if "partial_hearing_loss" in cat.permanent_conditions and name in ["partial_hearing_loss_one_ear"]:
         return
+    if name in cat.permanent_conditions:
+        return
 
     if name not in PERMANENT_CONDITIONS:
         print(

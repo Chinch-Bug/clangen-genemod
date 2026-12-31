@@ -815,6 +815,7 @@ class QueenAdviceScreen(Screens):
             chance = 70
         elif queen.experience_level == "masterful":
             chance = 100
+            influence += 0.1
         else:
             chance = 40
             influence -= 0.1
